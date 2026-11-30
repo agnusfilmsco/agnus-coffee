@@ -652,6 +652,35 @@ nav.tabs button{letter-spacing:.04em;font-size:9.5px}
 .l-cue{animation:softin 1.4s 4.3s ease both}
 #app.entering main#view .st>*{animation:softin .9s ease both}
 @media (prefers-reduced-motion:reduce){.l-logo .lamb,.l-word img,.l-sub,.l-line,.l-tag,.l-ital,.l-meta,.l-micro,.l-cue,.l-glow{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* v1.4 · passo a passo de boas-vindas */
+.ob-top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 8px}
+.ob-top .link{color:#BDBDBD;font-size:13px}
+.ob-count{font-size:11px;letter-spacing:.14em;color:#9B9B9B}
+.ob-prog{height:2px;background:#262626;margin:0 20px}
+.ob-prog i{display:block;height:100%;background:var(--agnus);transition:width .4s ease}
+.ob .lbody{padding:28px 22px 160px}
+.ob-k{color:var(--agnus)!important;margin-bottom:10px}
+.ob h2{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.045em;line-height:.92;font-size:36px;margin:0 0 10px}
+.ob .field label{color:#9B9B9B}
+.ob .txt{background:transparent;color:var(--bone);border-color:#3A3A3A}
+.ob-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 6px 0}
+.ob-hero .seal{width:120px;height:120px;animation:emerge 1.4s ease both}
+.ob-hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.045em;line-height:.92;font-size:46px;margin:6px 0 4px}
+.ob-hero .it{font-family:var(--serif);font-style:italic;color:var(--agnus-light);margin:0 0 16px}
+.lede-d{color:#BDBDBD;max-width:32ch;line-height:1.5}
+.ob .gchips button{border-color:#3A3A3A;color:var(--bone)}
+.ob .gchips button.on{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
+.ob .pill-btn{color:var(--bone);border-color:#3A3A3A}
+.ob-steps{list-style:none;counter-reset:s;margin:22px 0 0;padding:0}
+.ob-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:2px 12px;padding:14px 0;border-top:1px solid #262626}
+.ob-steps li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;font-weight:700;font-size:22px;color:var(--agnus);letter-spacing:-.03em}
+.ob-steps b{text-transform:uppercase;letter-spacing:.01em;font-size:15px}
+.ob-steps span{color:#9B9B9B;font-size:13px;line-height:1.45}
+.ob-save{margin-top:30px;border:1px solid #3A3A3A;padding:18px}
+.ob .cta.ghost{background:transparent;color:var(--bone);border:1px solid #3A3A3A}
+.ob .lfoot{display:flex;flex-direction:column}
+.ob .lfoot .cta:not(.ghost){background:var(--agnus);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -755,7 +784,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.3.0',STATE_V=3;
+const APP_VERSION='1.4.0',STATE_V=3;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1157,6 +1186,8 @@ async function pushVitrine(){if(!SB||!USER)return;const nm=firstName()||((USER.u
   const {error}=await SB.from('vitrine').upsert(Object.assign({updated_at:new Date().toISOString()},row));if(!error)lastVit=k}
 async function loadPublic(){if(!SB)return;try{const [{data:rc},{data:cf},{data:cnt}]=await Promise.all([SB.from('recomendacoes').select('*').eq('ativo',true).order('ordem'),SB.from('config').select('*'),SB.rpc('contar_pre_cadastro')]);
   if(rc)RECS=rc;(cf||[]).forEach(c=>{if(c.chave==='clube_meta'&&+c.valor>0)CLUBE_META=+c.valor});if(typeof cnt==='number')CLUBE_COUNT=cnt;if(!document.querySelector('.sheet.open'))render()}catch(e){}}
+(function(){try{const a=new URLSearchParams(location.search).get('amigo');if(a&&/^[A-Z0-9]{6}$/i.test(a))localStorage.setItem('agnus-amigo',a.toUpperCase());const src=new URLSearchParams(location.search).get('utm_source');if(src)localStorage.setItem('agnus-origem',src.slice(0,40))}catch(e){}})();
+async function pendingFriend(){let a=null;try{a=localStorage.getItem('agnus-amigo')}catch(e){}if(!a||!SB||!USER||a===myCode())return;await pushVitrine();const {data,error}=await SB.rpc('adicionar_amigo',{p_codigo:a});if(!error||/seu código/.test(error.message||'')){try{localStorage.removeItem('agnus-amigo')}catch(e){}}if(!error){toast((data||'Seu amigo')+' agora é seu amigo no app');track('amigo_por_convite',{});COM_T=0}}
 async function loadComunidade(force){if(!SB||!USER)return;if(!force&&Date.now()-COM_T<15000)return;COM_T=Date.now();
   try{await pushVitrine();const {data:am}=await SB.from('amizades').select('amigo_id').eq('user_id',USER.id);const ids=(am||[]).map(a=>a.amigo_id);
     const [fr,pub,cnt,pc]=await Promise.all([ids.length?SB.from('vitrine').select('*').in('user_id',ids):Promise.resolve({data:[]}),SB.from('vitrine').select('user_id,nome,dados,updated_at').eq('publico',true).neq('user_id',USER.id).order('updated_at',{ascending:false}).limit(40),SB.rpc('contar_pre_cadastro'),SB.from('pre_cadastro_clube').select('user_id').eq('user_id',USER.id).maybeSingle()]);
@@ -1374,24 +1405,40 @@ function coffeeSheet(id){
 
 /* ---------- onboarding ---------- */
 let O=null;
+const OB_STEPS=['boas','nome','metodos','equip','locais','corpo','instalar','pronto'];
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function plat(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':'outro'}
 function openOnboard(){
-  O={methods:[...S.methods],scale:S.scale,palate:S.palate};
-  $('#onboard').innerHTML=`
-  <div class="lhead"><span></span><button class="link" style="color:var(--bone)" data-act="obDone">Pular</button></div>
-  <div class="lbody">
-    <div class="intro">${seal('o')}<h1>Agnus Coffee</h1><p>Receita, timer e ajuste fino para o seu café de todo dia. E um clube para provar cafés novos.</p>${SB&&!USER?`<div class="ob-login" style="width:100%"><button class="solid" data-act="google">Continuar com Google</button><button data-act="login">Entrar com e-mail</button><span class="hint" style="margin:4px 0 0">Ou responda abaixo e use sem conta, só neste aparelho.</span></div>`:''}</div>
-    <div class="field" style="margin-top:26px"><label for="obName">Como podemos te chamar?</label><input class="txt" id="obName" placeholder="Seu nome" value="${S.name||''}" autocomplete="given-name"></div>
-    <h2>Como você faz seu café?</h2><p class="hint">Marque tudo que tem em casa. Vale o formato, não a marca.</p>
-    <div class="mgrid" id="obM">${Object.keys(METHODS).map(m=>`<button class="${O.methods.includes(m)?'on':''}" data-act="obM" data-id="${m}">${icon(m)}${METHODS[m]}</button>`).join('')}</div>
-    <h2>Tem balança?</h2><div class="seg" id="obS">${[['nao','Não tenho'],['tem','Tenho'],['bt','Bluetooth']].map(([k,n])=>`<button class="${O.scale===k?'on':''}" data-act="obS" data-id="${k}">${n}</button>`).join('')}</div>
-    <h2>Seu corpo, sua cafeína</h2><p class="hint">Opcional. Usamos peso e altura para calcular quanto café cabe no seu dia.</p>
-    <div class="f2"><div class="field"><label for="obW">Peso (kg)</label><input id="obW" type="number" inputmode="decimal" min="30" max="250" placeholder="70" value="${S.profile.weight||''}"></div><div class="field"><label for="obH">Altura (cm)</label><input id="obH" type="number" inputmode="numeric" min="120" max="230" placeholder="175" value="${S.profile.height||''}"></div></div>
-    <label class="chk"><input type="checkbox" id="obPreg" ${S.profile.preg?'checked':''}> Gestante ou amamentando</label>
-    <h2>Seu paladar</h2><div class="seg" id="obP">${[[-1,'Mais ácido'],[0,'Equilibrado'],[1,'Mais doce']].map(([k,n])=>`<button class="${O.palate===k?'on':''}" data-act="obP" data-id="${k}">${n}</button>`).join('')}</div>
-  </div>
-  <div class="lfoot"><button class="cta" data-act="obDone">Começar</button></div>`;
-  $('#onboard').classList.add('open');
+  O={i:0,methods:[...S.methods],scale:S.scale,palate:S.palate,locs:locs().map(l=>l.nome),name:S.name||'',w:S.profile.weight||'',h:S.profile.height||'',preg:!!S.profile.preg};
+  $('#onboard').classList.add('open');obRender();
 }
+function obSteps(){return OB_STEPS.filter(k=>!(k==='instalar'&&isStandalone()))}
+function obKeep(){const v=id=>{const e=$('#'+id);return e?e.value:null};if(v('obName')!=null)O.name=v('obName').trim();if(v('obW')!=null){O.w=v('obW');O.h=v('obH');O.preg=$('#obPreg').checked}}
+function obRender(){
+  const st=obSteps(),k=st[O.i],n=st.length-2,pos=O.i;const sub='Responda o que quiser. Dá para mudar tudo depois.';
+  const head=k==='boas'?'':`<div class="ob-top"><button class="link" data-act="obBack" aria-label="Voltar">← Voltar</button><span class="ob-count">${String(Math.min(pos,n)).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><button class="link" data-act="obSkip">Pular</button></div><div class="ob-prog"><i style="width:${Math.min(100,pos/n*100)}%"></i></div>`;
+  const B={
+    boas:`<div class="ob-hero">${seal('o')}<p class="label" style="color:var(--agnus);margin-top:28px">Bem-vindo ao</p><h1>Agnus Coffee</h1><p class="it">(cafés que contam histórias)</p><p class="lede-d">Seu café de todo dia mais gostoso: receita ajustada ao seu gosto, timer guiado por voz e o seu estoque sempre em dia.</p></div>`,
+    nome:`<p class="label ob-k">Vamos começar</p><h2>Como podemos te chamar?</h2><p class="hint">${sub}</p><div class="field"><label for="obName">Seu nome</label><input class="txt" id="obName" placeholder="Seu nome" value="${esc(O.name)}" autocomplete="given-name"></div>`,
+    metodos:`<p class="label ob-k">Seus métodos</p><h2>Como você faz seu café?</h2><p class="hint">Marque tudo que você usa. Vale o formato, não a marca: Origami conta como V60.</p><div class="mgrid" id="obM">${Object.keys(METHODS).map(m=>`<button class="${O.methods.includes(m)?'on':''}" data-act="obM" data-id="${m}">${icon(m)}${METHODS[m]}</button>`).join('')}</div>`,
+    equip:`<p class="label ob-k">Seu equipamento</p><h2>Tem balança?</h2><p class="hint">Sem balança também funciona: a receita vira colheres e marcas na garrafa.</p><div class="seg" id="obS">${[['nao','Não tenho'],['tem','Tenho'],['bt','Bluetooth']].map(([k,n])=>`<button class="${O.scale===k?'on':''}" data-act="obS" data-id="${k}">${n}</button>`).join('')}</div>
+      <h2 style="margin-top:30px">Qual é o seu paladar?</h2><p class="hint">As receitas já começam ajustadas para ele.</p><div class="seg" id="obP">${[[-1,'Mais ácido'],[0,'Equilibrado'],[1,'Mais doce']].map(([k,n])=>`<button class="${O.palate===k?'on':''}" data-act="obP" data-id="${k}">${n}</button>`).join('')}</div>`,
+    locais:`<p class="label ob-k">Seu estoque</p><h2>Onde ficam seus cafés?</h2><p class="hint">Cada pacote fica num local. Quando você muda de lugar, o app usa o café que está ali.</p><div class="gchips ob-chips" id="obL">${[...new Set(['Casa','Trabalho','Escritório','Produtora',...O.locs])].map(n=>`<button class="${O.locs.includes(n)?'on':''}" data-act="obL" data-id="${esc(n)}">${esc(n)}</button>`).join('')}</div><div style="display:flex;gap:10px;align-items:flex-end;margin-top:16px"><div class="field" style="flex:1"><label for="obNewL">Outro local</label><input class="txt" id="obNewL" placeholder="Ex.: Casa da praia" autocomplete="off"></div><button class="pill-btn" data-act="obAddL">Adicionar</button></div>`,
+    corpo:`<p class="label ob-k">Sua cafeína</p><h2>Quanto café cabe no seu dia?</h2><p class="hint">Opcional. Com peso e altura o app calcula seu limite diário de cafeína e mostra quanto você já tomou.</p><div class="f2"><div class="field"><label for="obW">Peso (kg)</label><input class="txt" id="obW" type="number" inputmode="decimal" min="30" max="250" placeholder="70" value="${esc(O.w)}"></div><div class="field"><label for="obH">Altura (cm)</label><input class="txt" id="obH" type="number" inputmode="numeric" min="120" max="230" placeholder="175" value="${esc(O.h)}"></div></div><label class="chk"><input type="checkbox" id="obPreg" ${O.preg?'checked':''}> Gestante ou amamentando</label>`,
+    instalar:`<p class="label ob-k">Tenha na tela inicial</p><h2>Instale o app no seu celular</h2><p class="hint">Fica com ícone, abre em tela cheia e funciona sem internet. Leva 10 segundos.</p>${plat()==='android'?`<ol class="ob-steps"><li><b>Toque no menu ⋮</b><span>No canto de cima do Chrome.</span></li><li><b>Toque em "Instalar app"</b><span>Ou "Adicionar à tela inicial".</span></li><li><b>Confirme</b><span>O ícone da ovelha aparece junto dos seus apps.</span></li></ol>${DEFER?'<button class="cta" style="margin-top:14px" data-act="obInstall">Instalar agora</button>':''}`:`<ol class="ob-steps"><li><b>Abra no Safari</b><span>Se abriu pelo WhatsApp ou Instagram, toque nos três pontinhos e escolha "Abrir no Safari".</span></li><li><b>Toque em Compartilhar</b><span>O quadrado com a seta para cima, na barra de baixo.</span></li><li><b>"Adicionar à Tela de Início"</b><span>Role a lista até achar. Depois toque em "Adicionar".</span></li></ol>`}<p class="hint" style="margin-top:14px">Pode fazer isso depois também.</p>`,
+    pronto:`<div class="ob-hero" style="padding-top:20px">${seal('o')}<h2 style="margin-top:22px;font-size:34px">Tudo pronto${O.name?', '+esc(O.name.split(' ')[0]):''}.</h2><p class="lede-d">Por onde começar: fotografe o pacote de café que você tem aí. O app lê o rótulo e já monta seu estoque.</p></div>
+      ${SB&&!USER?`<div class="ob-save"><p class="label">Salve seus dados</p><p class="hint" style="margin:4px 0 12px">Com uma conta, nada se perde se você trocar de celular, e dá para adicionar amigos.</p><button class="cta" data-act="obGoogle">Continuar com Google</button><button class="cta ghost" style="margin-top:10px" data-act="obEmail">Entrar com e-mail</button></div>`:''}`
+  };
+  const foot=k==='boas'?`<button class="cta" data-act="obNext">Primeira vez aqui</button>${SB?`<button class="cta ghost" style="margin-top:10px" data-act="obHave">Já tenho uma conta</button>`:''}`
+    :k==='pronto'?`<button class="cta" data-act="obPhoto">Fotografar meu café</button><button class="cta ghost" style="margin-top:10px" data-act="obDone">Ir para o app</button>`
+    :`<button class="cta" data-act="obNext">${k==='instalar'?'Já instalei ou faço depois':'Continuar'}</button>`;
+  $('#onboard').innerHTML=`${head}<div class="lbody ob-${k}" style="animation:softin .5s ease both">${B[k]}</div><div class="lfoot">${foot}</div>`;
+}
+function obFinish(){obKeep();S.name=O.name||S.name;S.profile={weight:O.w,height:O.h,preg:O.preg};S.methods=O.methods.length?O.methods:['v60'];S.scale=O.scale;S.palate=O.palate;
+  const old=locs();const nl=O.locs.length?O.locs:['Casa'];S.locais=nl.map((n,i)=>{const e=old.find(l=>l.nome===n);return e||{id:i===0&&!old.some(l=>l.id==='casa')?'casa':(n.toLowerCase()==='casa'&&!old.some(l=>l.id==='casa')?'casa':'l-'+Date.now().toString(36)+i),nome:n}});
+  if(!S.locais.some(l=>l.id===S.locAtivo))S.locAtivo=S.locais[0].id;Object.values(S.stock||{}).forEach(x=>{if(!S.locais.some(l=>l.id===x.loc)){x.loc=S.locais[0].id;x.locNome=S.locais[0].nome}});
+  S.onboarded=true;save();$('#onboard').classList.remove('open');render();track('onboarding_concluido',{metodos:S.methods,locais:S.locais.length})}
+let DEFER=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e});
 function segOn(sel,id){document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset.id===String(id)))}
 
 /* ---------- cafeína ---------- */
@@ -1690,7 +1737,7 @@ async function onLogin(){
       Object.entries(local.stock||{}).forEach(([k,v])=>{if(!S.stock[k])S.stock[k]=v});}
     if(!S.name){const nm=USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name);if(nm)S.name=nm}
     S._uid=USER.id;S._rev=Math.max(S._rev||0,(data&&data.state&&data.state._rev)||0);cloudReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}await pushCloud();
-    const {data:adm}=await SB.from('admins').select('user_id').eq('user_id',USER.id).maybeSingle();isTeam=!!adm;if(isTeam)loadRadar();registrarAcesso();if(S.casaId)loadCasa();loadComunidade(true);
+    const {data:adm}=await SB.from('admins').select('user_id').eq('user_id',USER.id).maybeSingle();isTeam=!!adm;if(isTeam)loadRadar();registrarAcesso();if(S.casaId)loadCasa();pendingFriend().catch(()=>{}).then(()=>loadComunidade(true));
   }catch(e){cloudReady=true;toast('Sem conexão com a nuvem. Seus dados seguem salvos neste aparelho.')}
   closeSheet();render();toast('Conectado'+(firstName()?', '+firstName():''));
 }
@@ -1760,7 +1807,7 @@ document.addEventListener('click',e=>{
     case'friendTake':{const f=FRIENDS.find(x=>x.user_id===id);const t=f&&((f.dados||{}).takes||[])[+el.dataset.i];if(t)takeSheet(Object.assign({who:f.nome},t));break}
     case'comTake':{const t=COMFEED[+id];if(t)takeSheet(t);break}
     case'useTake':{const t=TAKE;if(!t)break;let rid=t.rid;if(!recipeById(rid)&&t.rec){const nr=Object.assign({},t.rec,{id:'amigo-'+Date.now(),author:(t.who||'Comunidade'),mine:true});S.myRecipes.unshift(nr);rid=nr.id;save()}closeSheet();openBrew(rid,{dose:t.dose,sweet:t.sweet||0,body:t.body||0});track('receita_comunidade',{receita:t.rid,de:t.uid||null});break}
-    case'shareCode':{const txt=`Vem tomar café comigo no Agnus Coffee. Me adiciona com o código ${myCode()}: https://agnusfilmsco.github.io/agnus-coffee/`;if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{try{navigator.clipboard.writeText(txt).then(()=>toast('Convite copiado'),()=>toast('Código: '+myCode()))}catch(e){toast('Código: '+myCode())}}break}
+    case'shareCode':{const txt=`Vem tomar café comigo no Agnus Coffee. Entra por este link que a gente já vira amigo no app (meu código: ${myCode()}): https://agnusfilmsco.github.io/agnus-coffee/?amigo=${myCode()}`;if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{try{navigator.clipboard.writeText(txt).then(()=>toast('Convite copiado'),()=>toast('Código: '+myCode()))}catch(e){toast('Código: '+myCode())}}break}
     case'addFriend':{const cod=(($('#friendCode')||{}).value||'').trim().toUpperCase();if(cod.length<6){toast('O código tem 6 letras e números');break}SB.rpc('adicionar_amigo',{p_codigo:cod}).then(({data,error})=>{if(error){toast(/não encontrado/.test(error.message)?'Código não encontrado':/seu código/.test(error.message)?'Esse é o seu código':'Não consegui adicionar agora');return}track('amigo_adicionado',{});closeSheet();toast((data||'Amigo')+' agora é seu amigo');loadComunidade(true)});break}
     case'rmFriend':SB.rpc('remover_amigo',{p_amigo:id}).then(()=>{FRIENDS=FRIENDS.filter(f=>f.user_id!==id);closeSheet();render();toast('Amizade desfeita')});break;
     case'preClube':if(S.preClube){toast('Você já está no pré-cadastro. Avisaremos primeiro.');break}preClubeSheet();break;
@@ -1879,7 +1926,17 @@ document.addEventListener('click',e=>{
     case'obM':{const i=O.methods.indexOf(id);i>=0?O.methods.splice(i,1):O.methods.push(id);el.classList.toggle('on');break}
     case'obS':O.scale=id;segOn('#obS',id);break;
     case'obP':O.palate=Number(id);segOn('#obP',id);break;
-    case'obDone':if($('#obName'))S.name=$('#obName').value.trim();if($('#obW'))S.profile={weight:$('#obW').value,height:$('#obH').value,preg:$('#obPreg').checked};S.methods=O.methods.length?O.methods:['v60'];S.scale=O.scale;S.palate=O.palate;S.onboarded=true;save();$('#onboard').classList.remove('open');render();break;
+    case'obDone':obFinish();break;
+    case'obNext':obKeep();O.i=Math.min(obSteps().length-1,O.i+1);obRender();break;
+    case'obBack':obKeep();O.i=Math.max(0,O.i-1);obRender();break;
+    case'obSkip':obKeep();O.i=obSteps().length-1;obRender();break;
+    case'obHave':S.onboarded=true;save();$('#onboard').classList.remove('open');render();loginSheet();break;
+    case'obL':{const i=O.locs.indexOf(id);i>=0?O.locs.splice(i,1):O.locs.push(id);el.classList.toggle('on');break}
+    case'obAddL':{const n=(($('#obNewL')||{}).value||'').trim().slice(0,30);if(!n)break;if(!O.locs.includes(n))O.locs.push(n);obRender();break}
+    case'obInstall':if(DEFER){DEFER.prompt();DEFER.userChoice.then(c=>{if(c&&c.outcome==='accepted'){track('app_instalado',{});O.i++;obRender()}DEFER=null})}break;
+    case'obPhoto':obFinish();setTimeout(()=>{const b=document.querySelector('[data-act=addCoffee]');go('cafes');setTimeout(()=>{const x=document.querySelector('[data-act=addCoffee]');if(x)x.click()},350)},200);break;
+    case'obGoogle':obFinish();loginGoogle();break;
+    case'obEmail':obFinish();loginSheet();break;
   }
 });
 document.addEventListener('change',e=>{
