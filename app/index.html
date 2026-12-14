@@ -681,6 +681,21 @@ nav.tabs button{letter-spacing:.04em;font-size:9.5px}
 .ob .cta.ghost{background:transparent;color:var(--bone);border:1px solid #3A3A3A}
 .ob .lfoot{display:flex;flex-direction:column}
 .ob .lfoot .cta:not(.ghost){background:var(--agnus);color:var(--ink)}
+
+/* v1.5 · tempo de despejo */
+.pour{margin:14px auto 0;max-width:360px;border:1px solid #2E2E2E;padding:12px 14px;transition:background .3s,border-color .3s}
+.pour.on{background:var(--agnus);border-color:var(--agnus);color:var(--ink)}
+.pour-h{display:flex;justify-content:space-between;align-items:baseline}
+.pour-k{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.pour-t{font-weight:700;font-size:22px;letter-spacing:-.02em}
+.pour-bar{height:4px;background:rgba(255,255,255,.15);margin-top:8px}
+.pour.on .pour-bar{background:rgba(10,10,10,.2)}
+.pour-bar i{display:block;height:100%;width:0;background:var(--bone)}
+.pour.on .pour-bar i{background:var(--ink)}
+.pour-s{font-size:12px;margin-top:8px;color:#BDBDBD}
+.pour.on .pour-s{color:var(--ink)}
+.pour-tag{display:inline-block;margin:4px 0 2px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--agnus);color:var(--ink);padding:2px 6px}
+.tto{font-size:10px;color:var(--muted);letter-spacing:0}
 </style>
 </head>
 <body>
@@ -784,7 +799,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.4.0',STATE_V=3;
+const APP_VERSION='1.5.0',STATE_V=3;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -858,36 +873,36 @@ const ENG={
     return{steps:st,end:dr+40,extra:{p1,p2,n}};
   },
   hoffv60(d,w){const bl=Math.round(d*2),m=Math.round(w*.6);return{steps:[
-    {at:0,title:`Bloom: despeje ${bl} g`,target:bl,note:'Gire o suporte para molhar todo o pó'},
-    {at:45,title:`Despeje até ${m} g`,target:m,note:'Fluxo firme e contínuo por 30 s'},
-    {at:75,title:`Despeje até ${w} g`,target:w,note:'Mais suave, termine em 1:45'},
+    {at:0,title:`Bloom: despeje ${bl} g`,target:bl,dur:10,note:'Gire o suporte para molhar todo o pó'},
+    {at:45,title:`Despeje até ${m} g`,target:m,dur:30,note:'Fluxo firme e contínuo por 30 s'},
+    {at:75,title:`Despeje até ${w} g`,target:w,dur:30,note:'Mais suave, termine em 1:45'},
     {at:105,title:'Mexa e gire',target:null,note:'Uma volta com a colher, depois um giro leve'},
     {at:120,title:'Deixe drenar',target:null,note:'Meta: terminar perto de 3:30'}],end:210}},
   melitta(d,w,s,b){const bl=Math.round(d*2),p2=Math.round(w*.55),bt=40,t2=bt+75+b*10;return{steps:[
-    {at:0,title:`Pré-infusão: ${bl} g`,target:bl,note:'Molhe todo o pó com fio fino, do centro para fora. Não mexa'},
+    {at:0,title:`Pré-infusão: ${bl} g`,target:bl,dur:10,note:'Molhe todo o pó com fio fino, do centro para fora. Não mexa'},
     {at:bt,title:`Despeje até ${p2} g`,target:p2,note:'Círculos lentos no centro, sem jogar água na parede do filtro'},
     {at:t2,title:`Complete até ${w} g`,target:w,note:'Quando o nível baixar pela metade. Pare a 1 cm da borda'},
     {at:t2+60,title:'Deixe escorrer',target:null,note:'A Melitta tem furo pequeno e escorre devagar. Não aperte nem mexa o filtro'}],end:t2+60+75}},
   chemex(d,w){const bl=Math.round(d*2),m=Math.round(w*.6);return{steps:[
-    {at:0,title:`Bloom: despeje ${bl} g`,target:bl,note:'Lado de três camadas do filtro no bico. Molhe todo o pó e espere'},
-    {at:45,title:`Despeje até ${m} g`,target:m,note:'Círculos lentos, nível a 2 cm da borda'},
-    {at:105,title:`Complete até ${w} g`,target:w,note:'Fluxo suave, termine perto de 2:30'},
+    {at:0,title:`Bloom: despeje ${bl} g`,target:bl,dur:10,note:'Lado de três camadas do filtro no bico. Molhe todo o pó e espere'},
+    {at:45,title:`Despeje até ${m} g`,target:m,dur:40,note:'Círculos lentos, nível a 2 cm da borda'},
+    {at:105,title:`Complete até ${w} g`,target:w,dur:40,note:'Fluxo suave, termine perto de 2:30'},
     {at:150,title:'Deixe drenar',target:null,note:'Meta: entre 4:00 e 4:30. Passou disso, moa mais grosso'}],end:265}},
-  pulse(d,w,s,b,r){const bl=Math.round(d*2),n=r.pulses,iv=r.interval,st=[{at:0,title:`Bloom: despeje ${bl} g`,target:bl,note:'Espere o pó respirar'}];
+  pulse(d,w,s,b,r){const bl=Math.round(d*2),n=r.pulses,iv=r.interval,st=[{at:0,title:`Bloom: despeje ${bl} g`,target:bl,dur:10,note:'Espere o pó respirar'}];
     for(let i=0;i<n;i++){const c=i===n-1?w:Math.round(bl+(w-bl)/n*(i+1));st.push({at:45+iv*i,title:`Despeje até ${c} g`,target:c,note:`Despejo ${i+1} de ${n}, em círculos`})}
     const dr=45+iv*n;st.push({at:dr,title:'Deixe drenar',target:null,note:'Sirva assim que parar de pingar'});return{steps:st,end:dr+50}},
   press(d,w,s,b){const sp=240+b*30;return{steps:[
-    {at:0,title:`Despeje toda a água: ${w} g`,target:w,note:'Não mexa, só tampe sem descer o êmbolo'},
+    {at:0,title:`Despeje toda a água: ${w} g`,target:w,dur:15,note:'Despeje rápido para molhar tudo por igual. Não mexa, só tampe sem descer o êmbolo'},
     {at:sp,title:'Quebre a crosta',target:null,note:'Mexa de leve na superfície'},
     {at:sp+30,title:'Tire a espuma',target:null,note:'Com duas colheres, retire o que boiar'},
     {at:sp+60,title:'Espere o pó assentar',target:null,note:'Quanto mais espera, mais limpa a xícara'}],end:sp+60+240,extra:{sp}}},
   aero(d,w,s,b){const sp=120+b*15;return{steps:[
-    {at:0,title:`Despeje toda a água: ${w} g`,target:w,note:'Encaixe o êmbolo para segurar o vácuo'},
+    {at:0,title:`Despeje toda a água: ${w} g`,target:w,dur:10,note:'Encaixe o êmbolo para segurar o vácuo'},
     {at:sp,title:'Gire o AeroPress',target:null,note:'Movimento leve, para assentar o pó'},
     {at:sp+30,title:'Prense devagar',target:null,note:'Uns 30 segundos, pare no chiado'}],end:sp+60,extra:{sp}}},
   aeroinv(d,w,s,b){const bl=Math.round(d*2),fl=75+b*15;return{steps:[
-    {at:0,title:`Invertido: despeje ${bl} g`,target:bl,note:'Bloom de 30 segundos'},
-    {at:30,title:`Complete até ${w} g`,target:w,note:'Mexa três vezes'},
+    {at:0,title:`Invertido: despeje ${bl} g`,target:bl,dur:8,note:'Bloom de 30 segundos'},
+    {at:30,title:`Complete até ${w} g`,target:w,dur:15,note:'Mexa três vezes'},
     {at:fl,title:'Tampe, vire e prense',target:null,note:'Pressão constante por 30 s'}],end:fl+35,extra:{sp:fl}}},
   moka(d){return{steps:[
     {at:0,title:'Água quente até a válvula',target:null,note:`Cesta cheia sem compactar (≈ ${d} g). Fogo baixo, tampa aberta`},
@@ -895,12 +910,14 @@ const ENG={
     {at:210,title:'Tire do fogo ao clarear',target:null,note:'Esfrie a base num pano úmido para cortar o amargor'}],end:240}},
   espresso(d,w){return{steps:[
     {at:0,title:'Pré-infusão',target:null,note:'Até as primeiras gotas'},
-    {at:6,title:`Extraia até ${w} g`,target:w,note:'Fluxo fino como mel'},
+    {at:6,title:`Extraia até ${w} g`,target:w,dur:22,extract:true,note:'Fluxo fino como mel'},
     {at:28,title:'Corte a extração',target:null,note:'Meta: entre 25 e 30 segundos'}],end:32}},
   cold(d,w){return{steps:[
-    {at:0,title:`Misture o café com ${w} g de água`,target:w,note:'Água fria ou em temperatura ambiente'},
+    {at:0,title:`Misture o café com ${w} g de água`,target:w,dur:30,note:'Água fria ou em temperatura ambiente'},
     {at:60,title:'Tampe e leve à geladeira',target:null,note:'Volte em 12 a 16 horas, coe e dilua 1:1'}],end:90}}
 };
+const FLOW={v60:6,kalita:5,melitta:4,chemex:7,press:20,aero:10,aeroinv:10,cold:15,espresso:2};
+function pourTxt(st){return st.extract?`extração de ${st.dur} s`:`despeje em ${st.dur} s · ≈ ${st.rate} g/s`}
 function compute(r,c){
   const s=c.sweet,b=c.body,ro=c.roast;
   let temp=r.temp,grind=r.grind,ratio=r.ratio;
@@ -912,6 +929,8 @@ function compute(r,c){
   else ratio=Math.max(12,r.ratio-b*.6);
   const dose=c.dose,water=Math.round(dose*ratio);
   const out=ENG[r.engine](dose,water,s,b,r);
+  {const rate=FLOW[r.m]||6;let prev=0;out.steps.forEach((st,k)=>{if(st.target==null)return;const vol=Math.max(0,st.target-prev),nx=out.steps[k+1],room=(nx?nx.at:out.end)-st.at;
+    if(st.dur==null)st.dur=Math.round(vol/rate);st.dur=Math.max(5,Math.min(st.dur,Math.max(5,room-3)));st.rate=Math.max(1,Math.round(vol/st.dur));prev=st.target})}
   const ch=[];
   if(temp!=null&&ro!=='media')ch.push(['Temperatura '+temp+'°C',ro==='clara'?'Torra clara é mais densa e pede mais calor':'Torra escura extrai rápido: menos calor evita amargor']);
   if(s>0)ch.push(['Mais calor e moagem mais fina','Extrai mais açúcares: xícara mais doce e redonda']);
@@ -1305,7 +1324,7 @@ function updateBrew(first){
     if(B.grindUsed==null||!B.grindTouched)B.grindUsed=last?last.grindUsed:gVal(p.grind,g);
     $('#grindUsed').value=B.grindUsed;$('#gUnit').textContent=g.unit+' · '+g.name;
     $('#grindLast').textContent=last?`Última vez nesta receita: ${fmtG(last.grindUsed)} · nota ${last.rate}${last.tags&&last.tags.length?' · '+last.tags.join(', ').toLowerCase():''}`:'Primeira vez com este moedor nesta receita.'}}
-  $('#stepsL').innerHTML=p.steps.map(s=>`<li><time>${mmss(s.at)}</time><div><b>${s.title}</b><small>${s.note}</small></div></li>`).join('');
+  $('#stepsL').innerHTML=p.steps.map(s=>`<li><time>${mmss(s.at)}${s.dur?`<br><span class="tto">até ${mmss(s.at+s.dur)}</span>`:''}</time><div><b>${s.title}</b>${s.dur?`<span class="pour-tag">${pourTxt(s)}</span>`:''}<small>${s.note}</small></div></li>`).join('');
 }
 
 /* ---------- timer ---------- */
@@ -1320,6 +1339,7 @@ function openTimer(){
     <div class="tc-sub"><span class="label rec" id="rec"><i></i>Take ${String(take).padStart(2,'0')}</span><span class="label">Meta ${mmss(p.end)}</span></div>
     <div class="vessel-wrap"><div class="vessel"><div class="fill" id="fill"></div><div class="mark" id="mark"><span id="markL"></span></div></div></div>
     <p class="est" id="est"></p>
+    <div class="pour" id="pour" hidden><div class="pour-h"><span class="pour-k" id="pourK"></span><span class="pour-t num" id="pourT"></span></div><div class="pour-bar"><i id="pourB"></i></div><p class="pour-s" id="pourS"></p></div>
     <div class="now-step"><h2 id="stT"></h2><p id="stN"></p></div>
     <div class="next"><div><p class="label">Depois</p><p id="nxT" style="font-weight:600"></p></div><span class="num" id="nxA" style="color:#9B9B9B"></span></div>
     <div class="prog" id="prog">${p.steps.map(()=>'<i><b></b></i>').join('')}</div>
@@ -1329,7 +1349,7 @@ function openTimer(){
   tick();
 }
 function curIdx(el){const s=T.p.steps;let i=0;for(let k=0;k<s.length;k++)if(s[k].at<=el)i=k;return i}
-function estAt(el){const s=T.p.steps;let prev=0,est=0;for(let k=0;k<s.length;k++){const st=s[k];if(st.at>el)break;if(st.target!=null){const nx=s[k+1]?s[k+1].at:T.p.end;const pd=Math.max(4,Math.min(20,nx-st.at-5));est=prev+(st.target-prev)*Math.min(1,(el-st.at)/pd);prev=st.target}}return Math.round(est)}
+function estAt(el){const s=T.p.steps;let prev=0,est=0;for(let k=0;k<s.length;k++){const st=s[k];if(st.at>el)break;if(st.target!=null){const nx=s[k+1]?s[k+1].at:T.p.end;const pd=st.dur||Math.max(4,Math.min(20,nx-st.at-5));est=prev+(st.target-prev)*Math.min(1,(el-st.at)/pd);prev=st.target}}return Math.round(est)}
 function tick(){
   if(!T)return;
   if(T.run)T.el=T.base+(performance.now()-T.t0)/1000;
@@ -1337,8 +1357,12 @@ function tick(){
   if(T.run){const target=nx?nx.at:p.end,secs=Math.ceil(target-el);
     if(secs>=1&&secs<=10&&secs!==T.lastBeep){T.lastBeep=secs;cue(secs<=3?'hi':'lo');const ct=$('#cnt');if(ct){ct.textContent=secs;ct.classList.add('on')}}
     if(secs>10){const ct=$('#cnt');if(ct)ct.classList.remove('on')}
-    if(T.lastIdx!==i){if(T.lastIdx!=null||el<0.5){cue('go');speak(s.title)}T.lastIdx=i;T.lastBeep=null;const ct=$('#cnt');if(ct)ct.classList.remove('on')}}
+    if(T.lastIdx!==i){if(T.lastIdx!=null||el<0.5){cue('go');speak(s.title+(s.dur&&!s.extract?', em '+s.dur+' segundos':''))}T.lastIdx=i;T.lastBeep=null;T.pourEnd=null;const ct=$('#cnt');if(ct)ct.classList.remove('on')}
+    if(s.dur&&!s.extract){const pe=s.at+s.dur,left=Math.ceil(pe-el),gap=(nx?nx.at:p.end)-pe;if(left>=1&&left<=3&&T.pourBeep!==left+'-'+i){T.pourBeep=left+'-'+i;cue('lo')}if(el>=pe&&T.pourEnd!==i&&gap>=3){T.pourEnd=i;cue('hi');speak('Pare. Aguarde.')}}}
   $('#tc').textContent=mmss(el);
+  {const pb=$('#pour');if(pb){const started=T.run||T.el>0;if(!started||!s){pb.hidden=true}else{pb.hidden=false;const nxAt=nx?nx.at:p.end;
+    if(s.dur&&el<s.at+s.dur){const left=s.at+s.dur-el;pb.className='pour on';$('#pourK').textContent=s.extract?'Extraindo':'Despeje agora';$('#pourT').textContent=Math.ceil(left)+' s';$('#pourB').style.width=Math.min(100,(el-s.at)/s.dur*100)+'%';$('#pourS').textContent=s.extract?`Corte perto de ${mmss(s.at+s.dur)}`:`Até ${s.target} g em ${s.dur} s · ≈ ${s.rate} g/s. Termine em ${mmss(s.at+s.dur)}`}
+    else{const from=s.dur?s.at+s.dur:s.at,left=nxAt-el;pb.className='pour wait';$('#pourK').textContent=nx&&nx.target!=null?'Aguarde · não despeje':(nx?'Aguarde':'Drenando');$('#pourT').textContent=mmss(Math.max(0,left));$('#pourB').style.width=Math.min(100,(el-from)/Math.max(1,nxAt-from)*100)+'%';$('#pourS').textContent=nx?(nx.dur&&!nx.extract?`Próximo despejo em ${mmss(nx.at)}: ${nx.dur} s`:`Depois: ${nx.title.toLowerCase()}`):`Termina em ${mmss(p.end)}`}}}}
   const total=p.water||1,est=estAt(el);
   $('#fill').style.height=Math.min(100,est/total*100)+'%';
   const tgt=[...p.steps].slice(0,i+1).reverse().find(x=>x.target!=null);
