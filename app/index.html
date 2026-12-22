@@ -799,7 +799,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.5.0',STATE_V=3;
+const APP_VERSION='1.6.0',STATE_V=3;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -975,7 +975,7 @@ const WHY={v60:'cone de fluxo rápido, xícara limpa e aromática',chemex:'filtr
 function explore(h){if(!h)return null;const pool=RECIPES.filter(r=>r.m!==h.r.m&&r.engine!=='cold');const mine=pool.filter(r=>S.methods.includes(r.m));const list=mine.length?mine:pool;const tried=new Set(recentDiary(30).map(x=>x.r));return list.find(r=>!tried.has(r.id))||list[0]}
 function similar(c){return allCoffees().filter(x=>x.id!==c.id&&!x.mine).map(x=>({x,s:(x.profile===c.profile?2:0)+(x.roast===c.roast?1:0)+(x.hot?0.5:0)})).sort((a,b)=>b.s-a.s).slice(0,2).map(o=>o.x)}
 function tasteProfile(){const m={},r={};S.diary.slice(-15).forEach(x=>{const c=coffeeById(x.c);if(c){m[c.profile]=(m[c.profile]||0)+1;r[c.roast]=(r[c.roast]||0)+1}});const top=o=>(Object.entries(o).sort((a,b)=>b[1]-a[1])[0]||[])[0];const c=coffeeById(S.coffeeId)||{};return{profile:top(m)||c.profile||'caramelo',roast:top(r)||c.roast||'media'}}
-const BOX=['dropit-palmer','unique-bourbon','agnus-1'];
+const BOX=[]; // cafés da caixa do mês: preencher quando houver acordo fechado
 function lastDose(){const l=S.diary[S.diary.length-1];return l?l.dose:20}
 function stockInfo(id){const st=(S.stock||{})[id];if(!st)return null;const d=lastDose(),left=Math.max(0,Math.round(st.left));return{...st,left,pct:left/st.total,brews:Math.floor(left/d),low:left<d*3||left/st.total<.2}}
 function torradoHa(d){if(!d)return'Sem data de torra';const n=Math.floor((Date.now()-new Date(d+'T12:00'))/864e5);if(n<1)return'Torrado hoje';if(n<14)return`Torrado há ${n} dia${n>1?'s':''}`;if(n<45)return`Torrado há ${Math.round(n/7)} semanas`;const m=Math.round(n/30);return`Torrado há ${m} ${m>1?'meses':'mês'}`}
@@ -1069,7 +1069,7 @@ const VIEWS={
       <span class="tag red">${lockIco()} Em breve</span>
       <h3>Clube Agnus</h3>
       <p class="notes">Caixas de café, degustações, encontros e viagens. Abre quando a comunidade bater a meta.</p>
-      <button class="cta dark" data-act="tab" data-id="clube">${S.preClube?'Pré-cadastro feito ✓':'Fazer meu pré-cadastro'}</button>
+      <button class="cta dark" data-act="tab" data-id="clube">${S.preClube?'Pré-cadastro feito ✓ · editar':'Fazer meu pré-cadastro'}</button>
     </div></section>`;
   },
   receitas(){
@@ -1157,7 +1157,7 @@ const VIEWS={
       <p>O clube nasce da comunidade. Quando a gente bater a meta de pessoas pré-cadastradas, abrimos as assinaturas: caixas de café de torrefações diferentes, degustações juntos numa cafeteria, encontros para se conhecer e trocar ideia, e viagens de café.</p>
       <div class="meta-bar"><div class="sec-h" style="margin:0"><span class="label">${CLUBE_COUNT} de ${CLUBE_META} pré-cadastros</span><span class="label">${pct}%</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
       <div class="locked-list">${[['Caixa Agnus','3 cafés de 3 marcas diferentes por mês, com ficha de prova'],['Degustações','Um dia numa cafeteria, todo mundo provando junto'],['Encontros','Gente do café se conhecendo e trocando receita'],['Viagens de café','Visitas a fazendas e torrefações'],['Pacotes de assinante','Descontos, frete e brindes nos cafés do clube']].map(([t,d])=>`<div class="lk">${lockIco()}<div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
-      <button class="cta ${S.preClube?'dark':'red'}" data-act="preClube">${S.preClube?'Pré-cadastro feito ✓':'Fazer meu pré-cadastro'}</button>
+      <button class="cta ${S.preClube?'dark':'red'}" data-act="preClube">${S.preClube?'Pré-cadastro feito ✓ · editar':'Fazer meu pré-cadastro'}</button>
       <p class="disclaim" style="color:#C8C8C8">Assinatura ainda fechada. O pré-cadastro não cobra nada: só avisamos você primeiro.</p>
     </div></section>
     <section class="sec"><p class="label" style="margin-bottom:4px">Ideias de encontros · ${lockIco()} em breve</p>
@@ -1231,13 +1231,30 @@ function takeSheet(t){const r=recipeById(t.rid)||t.rec;
   <div class="block"><p class="label">Ajuste usado</p><p style="margin-top:6px">${SWEET[(t.sweet||0)+2]} · corpo ${BODY[(t.body||0)+2].toLowerCase()}${t.grindUsed!=null?' · '+esc(t.grinder||'moagem')+' '+fmtG(t.grindUsed):''}</p><p style="margin-top:6px">${stars(t.rate||0)}</p></div>
   ${r?`<button class="cta dark" style="margin-top:16px" data-act="useTake">Fazer esta receita</button>`:'<p class="notes" style="margin-top:12px">Receita indisponível nesta versão.</p>'}`);TAKE=t}
 let TAKE=null;
-function preClubeSheet(){if(!USER){loginSheet();toast('Entre para fazer o pré-cadastro');return}
-  const nm=S.name||(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'';PRE={int:['Caixa mensal','Degustações']};
-  sheet(`<p class="label" style="color:var(--agnus)">Clube Agnus · pré-cadastro</p><h3>Garanta seu lugar na primeira turma</h3><p class="notes">Sem cobrança. Quando o clube abrir, você fica sabendo antes de todo mundo.</p>
+const POLITICA='2026-12-22';
+const PC_SEG={espresso:[['nao','Não tenho'],['tem','Tenho'],['quer','Quero ter']],moedor:[['nao','Não tenho'],['manual','Manual'],['eletrico','Elétrico']],torra:[['clara','Clara'],['media','Média'],['escura','Escura'],['nao_sei','Não sei']]};
+const PC_SAB=['Chocolate','Caramelo','Castanhas','Frutado','Cítrico','Floral'],PC_INT=['Caixa mensal','Degustações','Encontros','Viagens','Cursos e workshops'];
+function foneLimpo(v){const raw=(v||'').trim(),d=raw.replace(/\D/g,'');if(!d)return null;if(raw[0]!=='+'&&(d.length===10||d.length===11))return'55'+d;return d.length>=10&&d.length<=15&&(raw[0]==='+'||d.startsWith('55'))?d:false}
+async function preClubeSheet(){if(!USER){loginSheet();toast('Entre para fazer o pré-cadastro');return}
+  let r=null;if(S.preClube){const {data,error}=await SB.from('pre_cadastro_clube').select('*').eq('user_id',USER.id).maybeSingle();if(error){toast('Não consegui abrir seu cadastro agora');return}r=data}
+  const nm=(r&&r.nome)||S.name||(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'';
+  PRE={novo:!r,int:r?[...(r.interesses||[])]:['Caixa mensal','Degustações'],met:r?[...(r.metodos||[])]:[...(S.methods||[])],sab:r?[...(r.sabores||[])]:[],espresso:r?r.espresso:null,moedor:r?r.moedor:null,torra:r?r.torra:null};
+  const chips=(k,l)=>`<div class="gchips" style="margin-top:0">${l.map(([v,n])=>`<button class="${PRE[k].includes(v)?'on':''}" aria-pressed="${PRE[k].includes(v)}" data-act="pcTog" data-k="${k}" data-id="${v}">${n}</button>`).join('')}</div>`;
+  const seg=k=>`<div class="seg ${PC_SEG[k].length===4?'seg4':''}" id="pc_${k}">${PC_SEG[k].map(([v,n])=>`<button class="${PRE[k]===v?'on':''}" data-act="pcSeg" data-k="${k}" data-id="${v}">${n}</button>`).join('')}</div>`;
+  const lb=t=>`<p class="label" style="margin:18px 0 8px">${t}</p>`;
+  sheet(`<p class="label" style="color:var(--agnus)">Clube Agnus · pré-cadastro</p><h3>${r?'Seu pré-cadastro':'Garanta seu lugar na primeira turma'}</h3><p class="notes">Sem cobrança. Conte como é o seu café e ajude a escolher as primeiras caixas.</p>
   <div class="field" style="margin-top:14px"><label for="pcNome">Nome</label><input class="txt" id="pcNome" value="${esc(nm)}" autocomplete="name"></div>
-  <div class="field" style="margin-top:12px"><label for="pcCidade">Cidade</label><input class="txt" id="pcCidade" placeholder="Ex.: Brasília" autocomplete="address-level2"></div>
-  <p class="label" style="margin:16px 0 8px">O que mais te interessa</p><div class="gchips" id="pcInt" style="margin-top:0">${['Caixa mensal','Degustações','Encontros','Viagens','Cursos e workshops'].map(x=>`<button class="${PRE.int.includes(x)?'on':''}" data-act="pcInt" data-id="${x}">${x}</button>`).join('')}</div>
-  <button class="cta red" style="margin-top:18px" data-act="savePre">Confirmar pré-cadastro</button>`)}
+  <div class="field" style="margin-top:12px"><label for="pcCidade">Cidade e estado</label><input class="txt" id="pcCidade" value="${esc((r&&r.cidade)||'')}" placeholder="Ex.: Brasília, DF" autocomplete="address-level2"></div>
+  <div class="field" style="margin-top:12px"><label for="pcFone">WhatsApp (opcional)</label><input class="txt" id="pcFone" type="tel" inputmode="tel" value="${r&&r.whatsapp?'+'+esc(r.whatsapp):''}" placeholder="(61) 99999-9999" autocomplete="tel"></div>
+  ${lb('Como você faz café')}${chips('met',Object.entries(METHODS))}
+  ${lb('Máquina de espresso')}${seg('espresso')}
+  ${lb('Moedor')}${seg('moedor')}
+  ${lb('Torra preferida')}${seg('torra')}
+  ${lb('Sabores de que você gosta')}${chips('sab',PC_SAB.map(x=>[x,x]))}
+  ${lb('O que mais te interessa')}${chips('int',PC_INT.map(x=>[x,x]))}
+  <label class="chk" style="align-items:flex-start;margin-top:20px"><input type="checkbox" id="pcOk" style="flex:0 0 18px;margin-top:2px" ${r&&r.aceita_ofertas?'checked':''}><span>Quero receber ofertas e sugestões da Agnus por e-mail e WhatsApp, com base neste cadastro e nos meus preparos no app. (opcional)</span></label>
+  <p class="disclaim">Você pode mudar isso aqui quando quiser. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+  <button class="cta red" style="margin-top:18px" id="pcSave" data-act="savePre">${r?'Salvar mudanças':'Confirmar pré-cadastro'}</button>`)}
 let PRE=null;
 function recsBlock(){const base=RECS||[{id:'r1',titulo:'Moedor manual de rebarbas',descricao:'O passo que mais muda a xícara: moagem uniforme na hora.',categoria:'Equipamento',para:'sem_moedor'},{id:'r2',titulo:'Balança com timer',descricao:'Pesa café e água e marca o tempo.',categoria:'Equipamento',para:'sem_balanca'},{id:'r3',titulo:'Chaleira bico de ganso',descricao:'Controle do fio de água para coados.',categoria:'Equipamento',para:'todos'}];
   if(!base.length)return'';const score=r=>(r.para==='sem_moedor'&&!(S.grinders||[]).length)||(r.para==='sem_balanca'&&S.scale!=='tem')?0:(r.para&&r.para.startsWith('metodo:')&&S.methods.includes(r.para.slice(7)))?1:2;
@@ -1521,7 +1538,7 @@ function addCoffeeSheet(){LOCPICK=S.locAtivo;PHAI=null;
   </div>
   <button class="cta dark" style="margin-top:20px" data-act="saveCoffee">Salvar no estoque</button>`);
 }
-const PARTNERS=['agnus coffee','dropit','unique cafes'];
+const PARTNERS=['agnus coffee']; // só marcas com acordo fechado
 const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const slugify=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'sem-marca';
 function brandStatus(b){const n=norm(b);if(!n)return'nova';if(PARTNERS.some(p=>n.includes(p)))return'parceira';if(COFFEES.some(c=>norm(c.brand)===n))return'conhecida';return'nova'}
@@ -1657,8 +1674,8 @@ function renewSheet(id){
     <div class="picklist">${sim.map(x=>`<button class="ccard" style="flex-direction:row;align-items:center;gap:14px" data-act="coffee" data-id="${x.id}">${bagFor(x).replace('class="bag','style="flex-basis:40px;height:52px" class="bag')}<span style="flex:1"><span class="label">${x.brand}</span><span class="cname" style="display:block;font-size:19px">${x.name}</span><span class="notes">${x.notes.join(' · ')}</span></span>${BOX.includes(x.id)?'<span class="tag red">Na caixa</span>':''}</button>`).join('')}</div></div>
   <div class="advice" style="margin-top:12px"><p class="label">3 · Assinatura Agnus</p>
     <p class="cname" style="font-size:22px;margin-top:6px;color:var(--bone)">Todo mês, um café parecido com o que você mais toma.</p>
-    <p style="color:#C8C8C8;margin-top:6px;font-size:13px">Pelo seu diário: perfil ${PROFILE[tp.profile].toLowerCase()}, torra ${ROAST[tp.roast].toLowerCase()}. ${sim.some(x=>BOX.includes(x.id))?'Um dos parecidos já está na Caixa de dezembro.':'A curadoria escolhe entre as torrefações parceiras.'}</p>
-    <button class="cta ${S.subscribed?'':'red'}" style="margin-top:14px" data-act="subscribe" data-id="${id}">${S.subscribed?'Assinatura reservada ✓':'Quero assinar'}</button></div>`)}
+    <p style="color:#C8C8C8;margin-top:6px;font-size:13px">Pelo seu diário: perfil ${PROFILE[tp.profile].toLowerCase()}, torra ${ROAST[tp.roast].toLowerCase()}. ${sim.some(x=>BOX.includes(x.id))?'Um dos parecidos já está na próxima caixa.':'O clube ainda não abriu. Deixe seu interesse, sem cobrança.'}</p>
+    <button class="cta ${S.subscribed?'':'red'}" style="margin-top:14px" data-act="subscribe" data-id="${id}">${S.subscribed?'Interesse registrado ✓':'Tenho interesse'}</button></div>`)}
 function seedDemo(){
   const now=Date.now(),D=864e5,iso=d=>new Date(now-d*D).toISOString().slice(0,10);
   const mk=(dAgo,r,c,dose,rate,sw,bd,tags,hr)=>{const rc=recipeById(r);return{r,c,dose,ratio:rc.ratio,water:Math.round(dose*rc.ratio),temp:rc.temp,rate,tags,at:now-dAgo*D-(hr||1)*3600e3,roast:(coffeeById(c)||{}).roast||'media',sweet:sw,body:bd}};
@@ -1668,7 +1685,7 @@ function seedDemo(){
   L.push(mk(8,'hoffmann-press','unique-bourbon',30,3,0,1,['Amargo'],4),mk(5,'kasuya','meu-sergio',20,4,1,0,['Doce'],3),mk(4,'kasuya','meu-sergio',20,4,1,0,['Doce'],2),mk(2,'kasuya','meu-sergio',21,5,1,1,['Equilibrado'],3),mk(1,'kasuya','meu-sergio',20,4,1,0,['Doce'],2),mk(0,'melitta-casa','dropit-allday',30,4,0,0,['Equilibrado'],1));
   S.diary=L.sort((a,b)=>a.at-b.at).map((x,i)=>Object.assign(x,{n:i+1}));
   S.stock={'meu-sergio':{total:250,left:71,at:now-30*D,roastDate:iso(32)},'unique-bourbon':{total:250,left:29,at:now-60*D,roastDate:iso(150)},'dropit-allday':{total:250,left:220,at:now-2*D,roastDate:iso(9)},'agnus-1':{total:250,left:250,at:now-3*D,roastDate:iso(20),frozen:true},'moka-bala':{total:500,left:0,at:now-50*D,roastDate:iso(70)},'orfeu-classico':{total:250,left:0,at:now-80*D,roastDate:iso(95)}};
-  S.radar=[{id:'muy',brand:'Muy Café',name:'Grão do Sérgio',country:'Brasil',region:'Sul de Minas',status:'nova',at:now-30*D},{id:'cuervo',brand:'Café Cuervo',name:'Colombia Huila',country:'Colômbia',region:'Huila',seller:'Café Cuervo, Buenos Aires',status:'nova',at:now-6*D},{id:'lab',brand:'LAB Tostadores',name:'Etiopía Guji',country:'Etiópia',status:'nova',at:now-5*D},{id:'u1',brand:'Unique Cafés',name:'Bourbon Amarelo',country:'Brasil',status:'parceira',at:now-60*D},{id:'o1',brand:'Orfeu',name:'Clássico',country:'Brasil',status:'conhecida',at:now-80*D},{id:'muy2',brand:'Muy Café',name:'Chocoxhip',country:'Brasil',status:'nova',at:now-12*D}];
+  S.radar=[{id:'muy',brand:'Muy Café',name:'Grão do Sérgio',country:'Brasil',region:'Sul de Minas',status:'nova',at:now-30*D},{id:'cuervo',brand:'Café Cuervo',name:'Colombia Huila',country:'Colômbia',region:'Huila',seller:'Café Cuervo, Buenos Aires',status:'nova',at:now-6*D},{id:'lab',brand:'LAB Tostadores',name:'Etiopía Guji',country:'Etiópia',status:'nova',at:now-5*D},{id:'u1',brand:'Unique Cafés',name:'Bourbon Amarelo',country:'Brasil',status:'conhecida',at:now-60*D},{id:'o1',brand:'Orfeu',name:'Clássico',country:'Brasil',status:'conhecida',at:now-80*D},{id:'muy2',brand:'Muy Café',name:'Chocoxhip',country:'Brasil',status:'nova',at:now-12*D}];
   S.coffeeId='meu-sergio';if(!S.favorites.includes('melitta-casa'))S.favorites.push('melitta-casa');if(!S.name)S.name='Abner';save();go('inicio');toast('Exemplo carregado: diário, estoque e coleção')}
 
 /* ---------- casa: estoque compartilhado ---------- */
@@ -1729,14 +1746,14 @@ function equipSheet(){EQ={unit:'cliques'};const gs=S.grinders||[];
   <button class="cta" style="margin-top:20px;border:1px solid var(--line)" data-act="closeSheet">Pronto</button>`)}
 
 /* ---------- parceiros, links de compra e cupons ---------- */
-let PARC={'agnus-coffee':{nome:'Agnus Coffee',url_loja:null,cupom:'AGNUS',desconto:'Café da casa',ativo:true},'dropit':{nome:'Dropit',url_loja:null,cupom:'AGNUS10',desconto:'10% para a comunidade Agnus',ativo:true},'unique-cafes':{nome:'Unique Cafés',url_loja:null,cupom:'AGNUS10',desconto:'10% para a comunidade Agnus',ativo:true}};
+let PARC={'agnus-coffee':{nome:'Agnus Coffee',url_loja:null,cupom:'AGNUS',desconto:'Café da casa',ativo:true}};
 function partnerFor(c){const p=c&&PARC[slugify(c.brand)];return p&&p.ativo!==false?Object.assign({slug:slugify(c.brand)},p):null}
 function buyUrl(p,c){try{const u=new URL(p.url_loja);u.searchParams.set('utm_source','agnuscoffee');u.searchParams.set('utm_medium','app');u.searchParams.set('utm_campaign','clube');if(p.cupom)u.searchParams.set('cupom',p.cupom);return u.toString()}catch(e){return null}}
 function buyBlock(c){const p=partnerFor(c);
   if(!p)return `<button class="cta" style="margin-top:8px;border:1px solid var(--line)" data-act="soon">Comprar na torrefação · em breve</button>`;
   const url=p.url_loja?buyUrl(p,c):null;
   return `<div class="buy">${p.cupom?`<div class="cupom"><div><p class="label">Cupom Agnus${p.desconto?' · '+p.desconto:''}</p><b>${p.cupom}</b></div><button class="mini-btn" data-act="copyCupom" data-id="${p.slug}">Copiar</button></div>`:''}
-  ${url?`<a class="cta red buy-link" href="${url}" target="_blank" rel="noopener" data-act="buyClick" data-id="${p.slug}" data-c="${c.id}">Comprar na ${p.nome} <span aria-hidden="true">↗</span></a>`:`<button class="cta" style="border:1px solid var(--line)" data-act="soon">Link da ${p.nome} em breve</button>`}</div>`}
+  ${url?`<a class="cta red buy-link" href="${url}" target="_blank" rel="noopener" data-act="buyClick" data-id="${p.slug}" data-c="${c.id}">Comprar na ${p.nome} <span aria-hidden="true">↗</span></a>`:`<button class="cta" style="border:1px solid var(--line)" data-act="soon">Link da ${p.nome} em breve</button>`}${url&&p.afiliado?'<p class="disclaim">Link de afiliado: se você comprar, a Agnus pode receber uma comissão. O preço para você não muda por isso.</p>':''}</div>`}
 async function loadPartners(){if(!SB)return;try{const {data}=await SB.from('parceiros').select('*');if(data&&data.length){PARC={};data.forEach(p=>PARC[p.slug]=p)}}catch(e){}}
 
 /* ---------- registro de eventos (painel da equipe) ---------- */
@@ -1834,9 +1851,13 @@ document.addEventListener('click',e=>{
     case'shareCode':{const txt=`Vem tomar café comigo no Agnus Coffee. Entra por este link que a gente já vira amigo no app (meu código: ${myCode()}): https://agnusfilmsco.github.io/agnus-coffee/?amigo=${myCode()}`;if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{try{navigator.clipboard.writeText(txt).then(()=>toast('Convite copiado'),()=>toast('Código: '+myCode()))}catch(e){toast('Código: '+myCode())}}break}
     case'addFriend':{const cod=(($('#friendCode')||{}).value||'').trim().toUpperCase();if(cod.length<6){toast('O código tem 6 letras e números');break}SB.rpc('adicionar_amigo',{p_codigo:cod}).then(({data,error})=>{if(error){toast(/não encontrado/.test(error.message)?'Código não encontrado':/seu código/.test(error.message)?'Esse é o seu código':'Não consegui adicionar agora');return}track('amigo_adicionado',{});closeSheet();toast((data||'Amigo')+' agora é seu amigo');loadComunidade(true)});break}
     case'rmFriend':SB.rpc('remover_amigo',{p_amigo:id}).then(()=>{FRIENDS=FRIENDS.filter(f=>f.user_id!==id);closeSheet();render();toast('Amizade desfeita')});break;
-    case'preClube':if(S.preClube){toast('Você já está no pré-cadastro. Avisaremos primeiro.');break}preClubeSheet();break;
-    case'pcInt':{const i=PRE.int.indexOf(id);i>=0?PRE.int.splice(i,1):PRE.int.push(id);el.classList.toggle('on');break}
-    case'savePre':{const row={user_id:USER.id,nome:(($('#pcNome')||{}).value||'').trim()||null,email:USER.email||null,cidade:(($('#pcCidade')||{}).value||'').trim()||null,interesses:PRE.int};SB.from('pre_cadastro_clube').upsert(row).then(({error})=>{if(error){toast('Não consegui salvar agora');return}S.preClube=true;S.waitlist=true;CLUBE_COUNT++;save();track('pre_cadastro_clube',{interesses:PRE.int,cidade:row.cidade});closeSheet();render();toast('Pré-cadastro feito. Você será avisado primeiro.')});break}
+    case'preClube':preClubeSheet().catch(()=>toast('Não consegui abrir agora'));break;
+    case'pcTog':{const l=PRE[el.dataset.k],i=l.indexOf(id);i>=0?l.splice(i,1):l.push(id);el.classList.toggle('on');el.setAttribute('aria-pressed',i<0);break}
+    case'pcSeg':{const k=el.dataset.k;PRE[k]=PRE[k]===id?null:id;segOn('#pc_'+k,PRE[k]);break}
+    case'savePre':{const val=k=>(($('#'+k)||{}).value||'').trim()||null,fone=foneLimpo(val('pcFone')),ok=$('#pcOk').checked,novo=PRE.novo;
+      if(!val('pcNome')){toast('Digite seu nome');break}if(fone===false){toast('Confira o WhatsApp, com DDD');break}
+      const row={user_id:USER.id,nome:val('pcNome'),email:USER.email||null,cidade:val('pcCidade'),whatsapp:fone,metodos:PRE.met,espresso:PRE.espresso,moedor:PRE.moedor,torra:PRE.torra,sabores:PRE.sab,interesses:PRE.int,aceita_ofertas:ok,aceite_versao:ok?POLITICA:null},b=$('#pcSave');b.disabled=true;
+      SB.from('pre_cadastro_clube').upsert(row).then(({error})=>{if(error){b.disabled=false;toast('Não consegui salvar agora');return}S.preClube=true;S.waitlist=true;if(novo){CLUBE_COUNT++;track('pre_cadastro_clube',{})}save();closeSheet();render();toast(novo?'Pré-cadastro feito. Você será avisado primeiro.':'Cadastro atualizado')},()=>{b.disabled=false;toast('Não consegui salvar agora')});break}
     case'recGo':{const r=(RECS||[]).find(x=>String(x.id)===id);track('clique_recomendacao',{titulo:r?r.titulo:id});if(r&&r.url){try{const u=new URL(r.url);u.searchParams.set('utm_source','agnuscoffee');u.searchParams.set('utm_medium','app');u.searchParams.set('utm_campaign','recomendacao');window.open(u.toString(),'_blank','noopener')}catch(e){window.open(r.url,'_blank','noopener')}}else toast('Em breve com link de compra no app');break}
     case'pickLoc':LOCPICK=id;segOn('#locPick',id);break;
     case'setLoc':setLoc(id);break;
@@ -1907,7 +1928,7 @@ document.addEventListener('click',e=>{
     case'rate':R.rate=Number(id);segOn('#cups',id);break;
     case'rtag':{const i=R.tags.indexOf(id);i>=0?R.tags.splice(i,1):R.tags.push(id);el.classList.toggle('on');
       $('#advice').innerHTML=`<p class="label">Para o próximo take</p>${R.tags.length?R.tags.map(t=>`<p style="margin-top:6px">${adviceFor(t)}</p>`).join(''):'<p style="margin-top:6px">Marque o que sentiu e o app sugere o ajuste.</p>'}`;break}
-    case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,metodo:T.r.m,cafe:S.coffeeId,dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed});
+    case'saveTake':{const p=T.p,obs=(($('#takeObs')||{}).value||'').trim()||null;S.diary.push({n:S.diary.length+1,r:T.r.id,c:S.coffeeId,dose:p.dose,water:p.water,temp:p.temp,ratio:p.ratio,rate:R.rate,tags:R.tags,pct:R.pct||100,obs,loc:S.locAtivo,at:Date.now(),roast:B.roast,sweet:B.sweet,body:B.body,grinder:curGrinder()?curGrinder().name:null,grindUsed:curGrinder()&&B.grindUsed!=null?+B.grindUsed:null});track('preparo',{receita:T.r.id,metodo:T.r.m,cafe:S.coffeeId,dose:p.dose,nota:R.rate,moedor:curGrinder()?curGrinder().name:null,moagem:B.grindUsed,moagem_nivel:Math.round(p.grind*10)/10,torra:B.roast,doce:B.sweet,corpo:B.body});
       const st=(S.stock||{})[S.coffeeId];if(st&&T.r.engine!=='cold'){st.left=Math.max(0,st.left-p.dose);if(CASA){lastCasaSnap=casaSnap();const c1=coffeeById(S.coffeeId);SB.rpc('casa_descontar',{p_casa:CASA.id,p_cafe:S.coffeeId,p_gramas:p.dose,p_texto:`usou ${p.dose} g de ${c1?c1.name:'café'} · ${METHODS[T.r.m]}`,p_meu_nome:firstName()||'Alguém'}).then(()=>{},()=>{})}}
       S.caffeine.push({t:Date.now(),mg:Math.round(cafFor(T.r,p.dose,coffeeById(S.coffeeId))*(R.pct||100)/100),label:METHODS[T.r.m]+' · '+T.r.name+((R.pct||100)<100?' · '+R.pct+'%':'')});save();
       const n=S.diary.length,T0=T.r;closeSheet();cancelAnimationFrame(raf);T=null;$('#timer').classList.remove('open');$('#brew').classList.remove('open');go('inicio');{const c0=coffeeById(S.coffeeId),s0=(S.stock||{})[S.coffeeId];toast(s0&&T0.engine!=='cold'?`−${p.dose} g de ${c0.name} · restam ${Math.round(s0.left)} g`:`Take ${String(n).padStart(2,'0')} salvo`)}{const si=stockInfo(S.coffeeId);if(si&&si.low)setTimeout(()=>renewSheet(S.coffeeId),900)}break}
@@ -1936,7 +1957,7 @@ document.addEventListener('click',e=>{
     case'saveStock':{const lp=LOCPICK||S.locAtivo,old=S.stock[id];let key=id;if(old&&old.left>0&&stLoc(old)!==lp){const c0=coffeeById(id),nid=id.split('--')[0]+'--'+lp;if(!coffeeById(nid))S.myCoffees.unshift(Object.assign({},c0,{id:nid,mine:true}));key=nid}S.stock[key]={total:SP,left:SP,at:Date.now(),roastDate:$('#stDate').value||null,frozen:$('#stFrz').checked,photo:PH,loc:lp,locNome:locNome(lp)};if(PH)uploadPhoto(key,PH);}save();closeSheet();render();if($('#brew').classList.contains('open'))renderBrew();toast('Pacote de '+(SP<1000?SP+' g':'1 kg')+' no estoque');break;
     case'renew':renewSheet(id);break;
     case'refill':{const st=S.stock[id];st.left=st.total;st.at=Date.now();st.roastDate=null;save();closeSheet();render();toast('Estoque renovado');break}
-    case'subscribe':S.subscribed=!S.subscribed;save();track('assinatura_interesse',{ativo:S.subscribed});if(SB&&USER)SB.from('perfis').update({assinante:S.subscribed}).eq('user_id',USER.id).then(()=>{},()=>{});renewSheet(id);render();toast(S.subscribed?'Assinatura reservada. Primeiro envio em dezembro':'Assinatura cancelada');break;
+    case'subscribe':S.subscribed=!S.subscribed;save();track('assinatura_interesse',{ativo:S.subscribed});if(SB&&USER)SB.from('perfis').update({assinante:S.subscribed}).eq('user_id',USER.id).then(()=>{},()=>{});renewSheet(id);render();toast(S.subscribed?'Interesse registrado. Avisaremos quando o clube abrir':'Interesse retirado');break;
     case'demo':seedDemo();break;
     case'landing':showLanding();break;
     case'waitlist':S.waitlist=!S.waitlist;save();render();track('lista_espera',{ativo:S.waitlist});toast(S.waitlist?'Você entrou na lista da Caixa Agnus':'Você saiu da lista');break;

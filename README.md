@@ -96,6 +96,14 @@ Os mesmos dados ficam no Supabase em **Table Editor** (tabelas `perfis`, `evento
 
 ---
 
+## Versão 1.6 (22/12/2026)
+- Banco: `supabase/migrations/005_clube_crm.sql`. Amplia `pre_cadastro_clube`, cria `empresas` (funil, só equipe) e a visão `gosto_pessoas` (só quem deu aceite).
+- Pré-cadastro: WhatsApp, métodos, espresso, moedor, torra, sabores e aceite de ofertas (opcional, desmarcado). A pessoa pode editar e retirar o aceite.
+- Painel › Lista de espera: filtros, ficha por pessoa e mensagem pronta. Painel › Empresas do clube: funil com meta de 9.
+- `006_indicacoes.sql`: tabela `indicacoes` (só equipe) e, em `parceiros`, `tipo` (indicação ou parceria) e `afiliado`. `PARTNERS` e `BOX` ficam só com acordos fechados.
+- O evento `preparo` passou a guardar torra, nível de moagem (1 a 10), doçura e corpo.
+- Mudou a política de privacidade? Atualize a data em `privacidade.html` e `POLITICA` no `index.html`.
+
 ## Versão 1.3 (25/11/2026)
 - Banco: rodar `supabase/migrations/004_comunidade.sql` (já rodado no projeto). Cria vitrine, amizades, pre_cadastro_clube, recomendacoes e config.
 - Locais de estoque (Casa, Produtora…): cada pacote tem `loc`; o local ativo define de onde sai o café. Estado do usuário migrado para STATE_V 3 sem perda.
