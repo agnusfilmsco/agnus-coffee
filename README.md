@@ -96,6 +96,13 @@ Os mesmos dados ficam no Supabase em **Table Editor** (tabelas `perfis`, `evento
 
 ---
 
+## Versão 1.7 (22/12/2026)
+- Banco: `007_metas_consumo.sql`: tabela `metas` e visões `preparos_base`, `consumo_pessoas` (só quem deu aceite), `consumo_comunidade` e `encontro_respostas`.
+- App: saem as ideias de encontros com data. Entra a pergunta "você iria a um encontro?", a cada 3 dias até a pessoa responder (`S.encontro`, STATE_V 4).
+- `008_estoque_equipamentos.sql`: funções `estoque_comunidade`, `equipamentos_comunidade` (sem nomes) e `inventario_pessoas` (só com aceite). Nunca expõem o perfil de cafeína.
+- Painel redesenhado: menu lateral, visão geral com gráficos, Metas, Consumo, Estoque e equipamentos com ideias para o próximo drop.
+- `CAT` no `admin.html` repete os cafés do catálogo (`COFFEES`): ao mudar um, mude o outro.
+
 ## Versão 1.6 (22/12/2026)
 - Banco: `supabase/migrations/005_clube_crm.sql`. Amplia `pre_cadastro_clube`, cria `empresas` (funil, só equipe) e a visão `gosto_pessoas` (só quem deu aceite).
 - Pré-cadastro: WhatsApp, métodos, espresso, moedor, torra, sabores e aceite de ofertas (opcional, desmarcado). A pessoa pode editar e retirar o aceite.
