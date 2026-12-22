@@ -793,7 +793,7 @@ let CASA=null,lastCasaSnap='',casaT=0,casaCh=null,SB=null,USER=null,RADAR=[],MAR
 const KEY='agnus-coffee-v1';
 const DEF={onboarded:false,methods:['v60'],scale:'tem',palate:0,grinder:'comandante',grinders:[],grinderId:null,coffeeId:'dropit-allday',diary:[],waitlist:false,events:[],encontro:{r:null,em:0},favorites:['kasuya','hoffmann-press'],caffeine:[],name:'',stock:{},casaId:null,sound:'som',myRecipes:[],subscribed:false,myCoffees:[],profile:{weight:'',height:'',preg:false},locais:[{id:'casa',nome:'Casa'}],locAtivo:'casa',cafeNotas:{},compartilhar:false,preClube:false};
 let S;
-const APP_VERSION='1.7.0',STATE_V=4;
+const APP_VERSION='1.7.1',STATE_V=4;
 /* Migrações: quando um campo mudar de formato numa atualização, adicione um passo aqui.
    Nunca apague campos antigos sem converter: assim ninguém perde dados ao atualizar. */
 const GRINDER_PRESETS=[
@@ -1683,7 +1683,7 @@ function seedDemo(){
   S.diary=L.sort((a,b)=>a.at-b.at).map((x,i)=>Object.assign(x,{n:i+1}));
   S.stock={'meu-sergio':{total:250,left:71,at:now-30*D,roastDate:iso(32)},'unique-bourbon':{total:250,left:29,at:now-60*D,roastDate:iso(150)},'dropit-allday':{total:250,left:220,at:now-2*D,roastDate:iso(9)},'agnus-1':{total:250,left:250,at:now-3*D,roastDate:iso(20),frozen:true},'moka-bala':{total:500,left:0,at:now-50*D,roastDate:iso(70)},'orfeu-classico':{total:250,left:0,at:now-80*D,roastDate:iso(95)}};
   S.radar=[{id:'muy',brand:'Muy Café',name:'Grão do Sérgio',country:'Brasil',region:'Sul de Minas',status:'nova',at:now-30*D},{id:'cuervo',brand:'Café Cuervo',name:'Colombia Huila',country:'Colômbia',region:'Huila',seller:'Café Cuervo, Buenos Aires',status:'nova',at:now-6*D},{id:'lab',brand:'LAB Tostadores',name:'Etiopía Guji',country:'Etiópia',status:'nova',at:now-5*D},{id:'u1',brand:'Unique Cafés',name:'Bourbon Amarelo',country:'Brasil',status:'conhecida',at:now-60*D},{id:'o1',brand:'Orfeu',name:'Clássico',country:'Brasil',status:'conhecida',at:now-80*D},{id:'muy2',brand:'Muy Café',name:'Chocoxhip',country:'Brasil',status:'nova',at:now-12*D}];
-  S.coffeeId='meu-sergio';if(!S.favorites.includes('melitta-casa'))S.favorites.push('melitta-casa');if(!S.name)S.name='Abner';save();go('inicio');toast('Exemplo carregado: diário, estoque e coleção')}
+  S.coffeeId='meu-sergio';if(!S.favorites.includes('melitta-casa'))S.favorites.push('melitta-casa');save();go('inicio');toast('Exemplo carregado: diário, estoque e coleção')}
 
 /* ---------- casa: estoque compartilhado ---------- */
 function stripPhotos(st){const c=JSON.parse(JSON.stringify(st||{}));Object.values(c).forEach(x=>{if(x&&x.photo&&String(x.photo).startsWith('data:'))x.photo=null});return c}
