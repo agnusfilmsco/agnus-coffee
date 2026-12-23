@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel Agnus Coffee</title>
+<title>Painel Kórdus</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400..700&display=swap" rel="stylesheet">
@@ -17,16 +17,7 @@ body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);fo
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--agnus);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bone);display:flex;align-items:center;gap:14px;padding:14px 20px}
-header .mark{width:30px;height:30px;display:block}
-.center .mark{width:84px;height:84px;margin:0 auto}
-header h1{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em;margin:0;text-transform:uppercase}
-header .sp{flex:1}
-header .who{font-size:12.5px;color:#BDBDBD}
-header .out{border:1px solid #4A4A4A;border-radius:999px;padding:6px 12px;font-size:12px}
-nav{display:flex;gap:6px;padding:12px 20px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bone);position:sticky;top:58px;z-index:4}
-nav button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:13px;white-space:nowrap}
-nav button.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.center .mark{width:auto;height:92px;margin:0 auto}
 main{max-width:1120px;margin:0 auto;padding:20px}
 h2{font-family:var(--display);font-weight:700;font-size:26px;margin:4px 0 14px;letter-spacing:-.045em;text-transform:uppercase;line-height:.95}
 .label{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600;color:var(--muted)}
@@ -59,8 +50,8 @@ input.f,select.f{border:1px solid var(--line);border-radius:10px;padding:9px 10p
 .login .dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#D8C6B6}
-.live i{width:7px;height:7px;border-radius:50%;background:#7bd389}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:#2E9E4F}
 .funil{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow-x:auto;margin-top:14px;padding-bottom:6px}
 .col{background:#E8E7E4;border-radius:14px;padding:10px;min-height:120px}
 .emp{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
@@ -70,18 +61,37 @@ tr.go{cursor:pointer}.lk{font-weight:700;text-decoration:underline;text-underlin
 dialog{border:0;border-radius:18px;padding:22px;width:min(680px,94vw);max-height:90vh;overflow:auto;color:var(--ink);background:var(--bone)}dialog::backdrop{background:rgba(10,10,10,.5)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
 textarea.f{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
-.shell{display:grid;grid-template-columns:216px minmax(0,1fr)}
-.shell nav{flex-direction:column;gap:2px;padding:18px 12px;border:0;border-right:1px solid var(--line);top:58px;height:calc(100vh - 58px);overflow-y:auto;align-self:start}
-.shell nav .label{margin:16px 12px 6px}.shell nav .label:first-child{margin-top:0}
-.shell nav button{border:0;text-align:left;padding:9px 12px;border-radius:8px;font-weight:500;transition:background .15s}
-.shell nav button:hover{background:#E4E2DE}.shell nav button.on{background:var(--agnus);color:var(--ink);font-weight:700}
-main{width:100%;padding:26px 28px 60px}
+/* menu lateral: grupos que abrem e fecham, recolhe para só ícones */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);transition:grid-template-columns .28s cubic-bezier(.2,.7,.2,1)}
+.shell.mini{grid-template-columns:100px minmax(0,1fr)}
+.side{position:sticky;top:14px;height:calc(100vh - 28px);margin:14px 0 14px 14px;background:var(--ink);color:var(--bone);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;z-index:6}
+.side svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.s-top{display:flex;align-items:center;gap:10px;padding:20px 14px 18px 18px;border-bottom:1px solid #2B2B2B}
+.s-top .mark{width:auto;height:40px;flex:none;display:block}.s-top .wm{width:104px;height:auto;display:block}.s-top .cf{display:block;font-size:11px;margin-top:5px;font-weight:500;color:#BDBDBD}
+.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;margin-left:auto;flex:none;transition:background .15s}.ic:hover{background:#262626}
+.s-nav{flex:1;overflow-y:auto;padding:6px 12px;scrollbar-width:thin;scrollbar-color:#3A3A3A transparent}
+.g{border-bottom:1px solid #222}.g:last-child{border-bottom:0}
+.g-h{width:100%;display:flex;align-items:center;justify-content:space-between;padding:17px 8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A3A3A3;font-weight:500;transition:color .15s}.g-h:hover,.g.open .g-h{color:#fff}
+.g-h svg{width:16px;height:16px;transition:transform .25s}.g.open .g-h svg{transform:rotate(90deg)}
+.g-l{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.7,.2,1)}.g.open .g-l{grid-template-rows:1fr}
+.g-l>div{overflow:hidden;visibility:hidden;transition:visibility .28s}.g.open .g-l>div{visibility:visible}
+.g-l button,.s-ft button,.s-ft a{width:100%;display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:11px;font-size:14px;font-weight:500;color:#D6D6D6;text-align:left;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.g-l button:last-child{margin-bottom:12px}
+.g-l button:hover,.s-ft button:hover,.s-ft a:hover{background:#1F1F1F;color:#fff}.g-l button.on{background:var(--agnus);color:var(--ink);font-weight:700}
+.g-l .q{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;color:#A3A3A3}.g-l button.on .q{color:var(--ink)}
+.s-ft{padding:12px;border-top:1px solid #2B2B2B}
+.side button:focus-visible,.side a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.mini .s-top{flex-direction:column;padding:18px 0 12px}.mini .s-top>div,.mini .g-h,.mini .tx,.mini .q{display:none}.mini .ic{margin:0}
+.mini .g-l{grid-template-rows:1fr}.mini .g-l>div{visibility:visible}.mini .g{padding:8px 0}.mini .g-l button,.mini .s-ft button,.mini .s-ft a{justify-content:center;padding:12px 0}.mini .g-l button:last-child{margin-bottom:0}
+.top{display:flex;align-items:center;gap:12px;padding:22px 28px 0;font-size:12.5px;color:var(--muted)}.top .sp{flex:1}.top .ic{display:none;margin:0;background:var(--ink);color:#fff}.top .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.veu{display:none}
+main{width:100%;max-width:1180px;padding:18px 28px 60px}
 .kpi p.label,.card>p.label:first-child{margin-top:0}
 h2+.it{margin-top:-8px}.k6{grid-template-columns:repeat(6,1fr)}@media (max-width:1180px){.k6{grid-template-columns:repeat(3,1fr)}}@media (max-width:560px){.k6{grid-template-columns:1fr 1fr}}
 .it{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--muted);font-size:16px;margin:0 0 16px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:var(--ink);color:#fff}
 .hero>div{padding:26px}.hero .num{background:var(--agnus);color:var(--ink);position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
-.hero .num img{position:absolute;right:24px;top:22px;width:128px}
+.hero .num img{position:absolute;right:26px;top:24px;width:104px;height:auto}
 .hero .num b{display:block;font-size:clamp(54px,8vw,92px);letter-spacing:-.06em;line-height:1.05;margin-bottom:6px;font-weight:700;position:relative}
 .hero .num span{position:relative;font-weight:600}.hero .label{color:inherit}
 .hero .wk .label{color:#BDBDBD}
@@ -102,7 +112,9 @@ h2+.it{margin-top:-8px}.k6{grid-template-columns:repeat(6,1fr)}@media (max-width
 .anim>*,.anim .kpi,.anim .duo>*,.anim .drop li{animation:up .5s cubic-bezier(.2,.7,.2,1) backwards}
 .anim>*:nth-child(2),.anim .kpi:nth-child(2){animation-delay:.06s}.anim>*:nth-child(3),.anim .kpi:nth-child(3){animation-delay:.12s}.anim>*:nth-child(4),.anim .kpi:nth-child(4){animation-delay:.18s}.anim>*:nth-child(n+5),.anim .kpi:nth-child(n+5){animation-delay:.24s}
 .anim .bar,.anim .track i,dialog[open] .bar,dialog[open] .track i{animation:gx .9s .15s cubic-bezier(.2,.7,.2,1) backwards;transform-origin:left}.anim .cols i{animation:gy .8s .2s cubic-bezier(.2,.7,.2,1) backwards}
-@media (max-width:860px){.shell{display:block}.shell nav{flex-direction:row;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;gap:6px}.shell nav .label{display:none}.shell nav button{border:1px solid var(--line)}main{padding:20px 14px 50px}.hero{grid-template-columns:1fr}header .who{display:none}header h1{font-size:14px}}
+@media (max-width:860px){.shell,.shell.mini{display:block}.side{position:fixed;left:10px;top:10px;bottom:10px;height:auto;margin:0;width:min(290px,84vw);transform:translateX(-110%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s;z-index:12}
+.aberto .side{transform:none;visibility:visible}.aberto .veu{display:block;position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:11}
+.top{position:sticky;top:0;z-index:5;background:var(--bone);padding:10px 14px;border-bottom:1px solid var(--line)}.top .ic{display:grid}.top .who{display:none}main{padding:20px 14px 50px}.hero{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -112,7 +124,7 @@ h2+.it{margin-top:-8px}.k6{grid-template-columns:repeat(6,1fr)}@media (max-width
 <div id="tip" role="tooltip"></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const MARK='<img class="mark" src="brand/agnus-mark.png" alt="">';
+const MARK='<img class="mark" src="brand/kordus-o-laranja.svg" alt="">';
 const $=s=>document.querySelector(s),root=$('#root');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=v=>v?new Date(v).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
@@ -121,12 +133,12 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 const TIPOS={cadastro:'Novo cadastro',acesso:'Acesso',clique_compra:'Clique para comprar',cupom_copiado:'Cupom copiado',preparo:'Preparo',lista_espera:'Lista da caixa',assinatura_interesse:'Interesse em assinar',pre_cadastro_clube:'Pré-cadastro do clube',clique_recomendacao:'Clique em recomendação',amigo_adicionado:'Amigo adicionado',nota_cafe:'Nota de café',encontro_interesse:'Resposta sobre encontro',receita_comunidade:'Fez receita da comunidade'};
 
 const cfg=window.AGNUS_CONFIG||{};let SB=null,USER=null,tab='resumo',D={};
-if(!window.supabase||!cfg.SUPABASE_URL||/SEU-PROJETO/.test(cfg.SUPABASE_URL)){root.innerHTML=`<div class="center">${MARK}<h1>Painel Agnus Coffee</h1><p class="muted">Configure o Supabase em <b>config.js</b> para usar o painel.</p></div>`}
+if(!window.supabase||!cfg.SUPABASE_URL||/SEU-PROJETO/.test(cfg.SUPABASE_URL)){root.innerHTML=`<div class="center">${MARK}<h1>Painel Kórdus</h1><p class="muted">Configure o Supabase em <b>config.js</b> para usar o painel.</p></div>`}
 else{SB=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
   SB.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null;if(u&&(!USER||USER.id!==u.id)){USER=u;boot()}else if(!u){USER=null;loginView()}});
   SB.auth.getSession().then(({data})=>{if(!data.session)loginView()})}
 
-function loginView(){root.innerHTML=`<div class="center">${MARK}<h1>Painel Agnus Coffee</h1><p class="muted">Acesso da equipe.</p>
+function loginView(){root.innerHTML=`<div class="center">${MARK}<h1>Painel Kórdus</h1><p class="muted">Acesso da equipe.</p>
   <div class="login"><button class="dark" id="g">Entrar com Google</button><input class="f" id="em" type="email" placeholder="seu@email.com" aria-label="E-mail"><button id="mail">Receber link por e-mail</button><p class="muted" id="msg"></p></div></div>`;
   $('#g').onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
   $('#mail').onclick=async()=>{const e=$('#em').value.trim();if(!e)return;const {error}=await SB.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.href.split('#')[0]}});$('#msg').textContent=error?'Não consegui enviar agora.':'Link enviado para '+e+'.'}}
@@ -149,12 +161,27 @@ async function loadAll(){
 const nameOf=id=>{const p=(D.perfis||[]).find(x=>x.user_id===id);return p?(p.nome||p.email):'—'};
 let lastTab=null;
 const GRUPOS=[['Visão',[['resumo','Visão geral'],['metas','Metas']]],['Comunidade',[['estoque','Estoque e equipamentos'],['consumo','Consumo'],['clube','Lista de espera'],['cadastros','Cadastros']]],['Marcas',[['empresas','Empresas do clube'],['radar','Radar de marcas'],['parceiros','Lojas e links'],['recs','Recomendações']]],['Vendas',[['vendas','Vendas'],['compras','Compras e cupons']]]];
+const IC={resumo:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',metas:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',estoque:'<path d="M7 3h10v3l1.5 3V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V9L7 6z"/><path d="M7 6h10M9 13h6v4H9z"/>',consumo:'<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',clube:'<path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.2 1.2L6.4 4M3 12l1.2 1.2L6.4 11M3 19l1.2 1.2L6.4 18"/>',cadastros:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500S16 17 16 21M16 4.300a4 4 0 0 1 0 7.400M18.500 15.200c2.200.8 3.500 2.800 3.500 5.800"/>',empresas:'<path d="M4 21V9l8-5 8 5v12M4 21h16M9 21v-6h6v6"/>',radar:'<circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500M11 8v3l2 1.500"/>',parceiros:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3A4 4 0 0 0 10.700 18.300L12 17"/>',recs:'<path d="M12 3.500 14.600 9l6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.8z"/>',vendas:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',compras:'<path d="M4 8h16l-1.200 12H5.200zM8.500 8a3.500 3.500 0 0 1 7 0"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',lado:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',seta:'<path d="m9 5 7 7-7 7"/>',app:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',sair:'<path d="M10 4h9v16h-9M4 12h11M11 8l4 4-4 4"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const guarda=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('painel-'+k));localStorage.setItem('painel-'+k,JSON.stringify(v))}catch(e){return null}};
+let mini=!!guarda('mini'),abertos=guarda('grupos')||['Visão'];
+const estreito=()=>matchMedia('(max-width:860px)').matches;
 function render(){
-  const novo=lastTab!==tab,nx=(document.querySelector('.shell nav')||{}).scrollLeft||0;lastTab=tab;
-  root.innerHTML=`<header>${MARK}<h1>Painel Agnus Coffee</h1><span class="live"><i></i>ao vivo</span><span class="sp"></span><span class="who">${esc(USER.email)}</span><button class="out" id="out">Sair</button></header>
-  <div class="shell"><nav aria-label="Seções do painel">${GRUPOS.map(([g,l])=>`<p class="label">${g}</p>${l.map(([k,n])=>`<button class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''} data-tab="${k}">${n}</button>`).join('')}`).join('')}</nav><main class="${novo?'anim':''}">${D.erro?'<div class="warn">Parte dos dados não carregou. Atualize a página; se continuar, os números abaixo podem estar incompletos.</div>':''}${V[tab]()}</main></div>`;
-  document.querySelector('.shell nav').scrollLeft=nx;
-  $('#out').onclick=()=>SB.auth.signOut();
+  const novo=lastTab!==tab,ny=(document.querySelector('.s-nav')||{}).scrollTop||0;lastTab=tab;
+  const ga=(GRUPOS.find(([g,l])=>l.some(([k])=>k===tab))||[])[0];if(novo&&!abertos.includes(ga))abertos=[...abertos,ga];
+  const conta={clube:(D.pre||[]).length,cadastros:(D.perfis||[]).length,empresas:(D.emp||[]).length,metas:(D.metas||[]).filter(m=>!m.feita).length};
+  root.innerHTML=`<div class="shell${mini?' mini':''}"><aside class="side" id="side">
+    <div class="s-top">${MARK}<div><img class="wm" src="brand/kordus-palavra-papel.svg" alt="Kórdus"><span class="cf">Painel da equipe</span></div><button class="ic" id="recolher" aria-label="${mini?'Expandir o menu':'Recolher o menu'}" title="${mini?'Expandir o menu':'Recolher o menu'}">${ic('lado')}</button></div>
+    <nav class="s-nav" aria-label="Seções do painel">${GRUPOS.map(([g,l],i)=>{const a=abertos.includes(g);return `<div class="g${a?' open':''}"><button class="g-h" data-g="${g}" aria-expanded="${a}" aria-controls="g${i}">${g}${ic('seta')}</button><div class="g-l" id="g${i}"><div>${l.map(([k,n])=>`<button class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''} data-tab="${k}" aria-label="${n}" ${mini?`title="${n}"`:''}>${ic(k)}<span class="tx">${n}</span>${conta[k]?`<span class="q">${conta[k]}</span>`:''}</button>`).join('')}</div></div></div>`}).join('')}</nav>
+    <div class="s-ft"><a href="./" target="_blank" rel="noopener" aria-label="Abrir o app" ${mini?'title="Abrir o app"':''}>${ic('app')}<span class="tx">Abrir o app</span></a><button id="out" aria-label="Sair" ${mini?'title="Sair"':''}>${ic('sair')}<span class="tx">Sair</span></button></div>
+  </aside><div class="veu" id="veu"></div><div><div class="top"><button class="ic" id="abrir" aria-label="Abrir o menu" aria-expanded="false" aria-controls="side">${ic('menu')}</button><span class="live"><i></i>ao vivo</span><span class="sp"></span><span class="who">${esc(USER.email)}</span></div>
+  <main class="${novo?'anim':''}">${D.erro?'<div class="warn">Parte dos dados não carregou. Atualize a página; se continuar, os números abaixo podem estar incompletos.</div>':''}${V[tab]()}</main></div></div>`;
+  const sh=$('.shell'),gav=v=>{sh.classList.toggle('aberto',v);$('#abrir').setAttribute('aria-expanded',v);if(v)$('#recolher').focus();else $('#abrir').focus()};
+  $('.s-nav').scrollTop=ny;$('#out').onclick=()=>SB.auth.signOut();
+  if(estreito()&&mini)sh.classList.remove('mini');
+  $('#recolher').onclick=()=>{if(estreito())return gav(false);mini=!mini;guarda('mini',mini);sh.classList.toggle('mini',mini);const b=$('#recolher'),t=mini?'Expandir o menu':'Recolher o menu';b.title=t;b.setAttribute('aria-label',t);document.querySelectorAll('.side [aria-label]:not(#recolher):not(nav)').forEach(x=>mini?x.title=x.getAttribute('aria-label'):x.removeAttribute('title'))};
+  $('#abrir').onclick=()=>gav(true);$('#veu').onclick=()=>gav(false);$('#side').onkeydown=e=>{if(e.key==='Escape'&&estreito())gav(false)};
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,a=!abertos.includes(g);abertos=a?[...abertos,g]:abertos.filter(x=>x!==g);guarda('grupos',abertos);b.parentNode.classList.toggle('open',a);b.setAttribute('aria-expanded',a)});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();window.scrollTo(0,0)});
   (A[tab]||(()=>{}))();if(novo)contar();
 }
@@ -164,7 +191,7 @@ function contar(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)retur
 /* dica ao passar o mouse ou focar */
 (()=>{const tip=$('#tip'),show=e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el){tip.style.opacity=0;return}tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px';tip.style.opacity=1};document.addEventListener('pointerover',show);document.addEventListener('focusin',show);document.addEventListener('focusout',()=>tip.style.opacity=0)})();
 /* cafés do catálogo do app: o estoque guarda só o código deles */
-const CAT={'agnus-1':['Agnus Coffee','Prelúdio 001','media'],'moka-bala':['Moka Clube','Bala de Caramelo','media'],'moka-mezz':['Moka Clube','Mezzanotte','escura'],'moka-bela':['Moka Clube','Bela Época Orgânico','media'],'unique-bourbon':['Unique Cafés','Bourbon Amarelo','clara'],'unique-frutado':['Unique Cafés','Frutado','clara'],'dropit-allday':['Dropit','All Day','clara'],'dropit-palmer':['Dropit','Palmer','clara'],'um-choice':['Um Coffee Co.','Roaster’s Choice','clara'],'orfeu-classico':['Orfeu','Clássico','media'],'octavio-classico':['Octavio Café','Clássico','escura'],'tocaya-mant':['Tocaya','Mantiqueira','media'],'wolff-blend':['Wolff Café','Blend da Casa','media'],'coffeelab-casa':['Coffee Lab','Da Casa','media']};
+const CAT={'agnus-1':['Kórdus','Prelúdio 001','media'],'moka-bala':['Moka Clube','Bala de Caramelo','media'],'moka-mezz':['Moka Clube','Mezzanotte','escura'],'moka-bela':['Moka Clube','Bela Época Orgânico','media'],'unique-bourbon':['Unique Cafés','Bourbon Amarelo','clara'],'unique-frutado':['Unique Cafés','Frutado','clara'],'dropit-allday':['Dropit','All Day','clara'],'dropit-palmer':['Dropit','Palmer','clara'],'um-choice':['Um Coffee Co.','Roaster’s Choice','clara'],'orfeu-classico':['Orfeu','Clássico','media'],'octavio-classico':['Octavio Café','Clássico','escura'],'tocaya-mant':['Tocaya','Mantiqueira','media'],'wolff-blend':['Wolff Café','Blend da Casa','media'],'coffeelab-casa':['Coffee Lab','Da Casa','media']};
 const semAc=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const PAISES={brasil:'Brasil',brazil:'Brasil',colombia:'Colômbia',etiopia:'Etiópia',ethiopia:'Etiópia',quenia:'Quênia',kenya:'Quênia',peru:'Peru',guatemala:'Guatemala',honduras:'Honduras',mexico:'México',ruanda:'Ruanda',rwanda:'Ruanda',burundi:'Burundi',bolivia:'Bolívia',equador:'Equador',ecuador:'Equador','costa rica':'Costa Rica','el salvador':'El Salvador',nicaragua:'Nicarágua',panama:'Panamá',jamaica:'Jamaica',uganda:'Uganda',tanzania:'Tanzânia',india:'Índia',indonesia:'Indonésia',vietna:'Vietnã',vietnam:'Vietnã',china:'China',iemen:'Iêmen',yemen:'Iêmen',venezuela:'Venezuela',havai:'Havaí',hawaii:'Havaí'};
 function cafeInfo(x){const c=CAT[String(x.cafe_id||'').split('--')[0]],o=Object.assign({},x);o.gramas=+x.gramas||0;o.total=+x.total||0;
@@ -184,7 +211,7 @@ const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e
 let FP={met:'',espresso:'',moedor:'',torra:'',of:''};
 const usaMet=(p,m)=>(p.metodos||[]).includes(m)||(D.gosto[p.user_id]||{}).metodo===m;
 const preFilt=()=>D.pre.filter(p=>(!FP.met||usaMet(p,FP.met))&&(!FP.espresso||p.espresso===FP.espresso)&&(!FP.moedor||p.moedor===FP.moedor)&&(!FP.torra||p.torra===FP.torra)&&(!FP.of||p.aceita_ofertas));
-function sugestao(p){const g=D.gosto[p.user_id]||{},n=(p.nome||'').split(' ')[0],oi=`Oi${n?', '+n:''}! Aqui é da Agnus Coffee. `,m=g.metodo||(p.metodos||[])[0];
+function sugestao(p){const g=D.gosto[p.user_id]||{},n=(p.nome||'').split(' ')[0],oi=`Oi${n?', '+n:''}! Aqui é do Kórdus, o café da Agnus. `,m=g.metodo||(p.metodos||[])[0];
   if((p.espresso==='tem'||m==='espresso')&&p.moedor==='nao')return[ 'Moedor para espresso',oi+'Vi que você faz espresso e ainda não tem moedor. Separei uma opção que ajuda bastante na xícara. Quer que eu te mande os detalhes?'];
   if(p.moedor==='nao')return['Primeiro moedor',oi+'Vi no seu cadastro que você ainda não tem moedor. Moer na hora é o que mais muda a xícara. Quer ver uma opção que separamos?'];
   if(p.espresso==='quer')return['Máquina de espresso',oi+'Vi que você quer ter uma máquina de espresso. Quer que eu te avise quando tivermos uma condição boa?'];
@@ -197,7 +224,7 @@ function ficha(id){const p=D.pre.find(x=>x.user_id===id),g=D.gosto[id],d=$('#dlg
   <div class="card"><p class="label">Oferta sugerida · ${tit}</p>${p.aceita_ofertas?`<p class="muted">Aceitou em ${dt(p.aceite_em)}.</p><textarea class="f" id="fMsg" rows="4" aria-label="Mensagem">${esc(msg)}</textarea><div class="row" style="margin-top:10px">${p.whatsapp?'<button class="btn o" id="fWa">Abrir no WhatsApp</button>':'<span class="muted">Sem WhatsApp no cadastro.</span>'}${p.email?'<button class="btn" id="fMail">Abrir no e-mail</button>':''}</div>`:'<p style="margin-bottom:0"><b>Não enviar ofertas.</b> Esta pessoa não deu o aceite. Avise apenas sobre a abertura do clube.</p>'}</div>`;
   d.insertAdjacentHTML('beforeend',emCasa(p)+consumoBox(p)+indicar(p));d.showModal();$('#dx').onclick=()=>d.close();indicarAcoes(p);
   if($('#fWa'))$('#fWa').onclick=()=>window.open('https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent($('#fMsg').value),'_blank','noopener');
-  if($('#fMail'))$('#fMail').onclick=()=>{location.href='mailto:'+encodeURIComponent(p.email)+'?subject='+encodeURIComponent('Agnus Coffee')+'&body='+encodeURIComponent($('#fMsg').value)}}
+  if($('#fMail'))$('#fMail').onclick=()=>{location.href='mailto:'+encodeURIComponent(p.email)+'?subject='+encodeURIComponent('Kórdus')+'&body='+encodeURIComponent($('#fMsg').value)}}
 const indDe=(k,v)=>D.ind.filter(i=>i[k]===v),nEmp=id=>(D.emp.find(e=>e.id===id)||{}).nome||'—';
 const resumoEmp=e=>{const l=indDe('empresa_id',e.id);return{n:new Set(l.map(i=>i.user_id)).size,c:l.filter(i=>i.comprou).length,g:l.filter(i=>i.gostou).length}};
 function indicar(p){const op=D.emp.filter(e=>e.etapa!=='descartada'),l=indDe('user_id',p.user_id),tri=(i,k)=>`<select class="f" data-ind="${esc(i.id)}" data-k="${k}" aria-label="${k==='comprou'?'Comprou':'Gostou'}">${[['','Ainda não sei'],['1','Sim'],['0','Não']].map(([v,n])=>`<option value="${v}" ${(i[k]==null?'':i[k]?'1':'0')===v?'selected':''}>${n}</option>`).join('')}</select>`;
@@ -206,7 +233,7 @@ function indicar(p){const op=D.emp.filter(e=>e.etapa!=='descartada'),l=indDe('us
 function indicarAcoes(p){
   document.querySelectorAll('[data-ind]').forEach(s=>s.onchange=async()=>{const v=s.value===''?null:s.value==='1',{error}=await SB.from('indicacoes').update({[s.dataset.k]:v}).eq('id',s.dataset.ind);toast(error?'Não consegui salvar':'Resposta salva');await loadAll();render()});
   if($('#iGo'))$('#iGo').onclick=async()=>{const e=D.emp.find(x=>x.id===$('#iE').value),cafe=$('#iC').value.trim(),link=$('#iL').value.trim();if(!cafe)return toast('Digite o café');if(link&&!/^https:\/\//i.test(link))return toast('O link precisa começar com https://');
-    const n=(p.nome||'').split(' ')[0],txt=`Oi${n?', '+n:''}! Aqui é da Agnus Coffee. Você conhece o ${cafe}, da ${e.nome}? Acho que combina com o seu gosto.${link?' Dá para comprar aqui: '+link:''}${link&&$('#iA').checked?' (link de afiliado: a Agnus pode receber comissão)':''} Se provar, me conta o que achou?`;
+    const n=(p.nome||'').split(' ')[0],txt=`Oi${n?', '+n:''}! Aqui é do Kórdus, o café da Agnus. Você conhece o ${cafe}, da ${e.nome}? Acho que combina com o seu gosto.${link?' Dá para comprar aqui: '+link:''}${link&&$('#iA').checked?' (link de afiliado: a Agnus pode receber comissão)':''} Se provar, me conta o que achou?`;
     if(p.whatsapp)window.open('https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent(txt),'_blank','noopener');
     const {error}=await SB.from('indicacoes').insert({user_id:p.user_id,empresa_id:e.id,cafe,link:link||null});if(error)return toast('Não consegui registrar');toast('Indicação registrada');await loadAll();render();$('#dlg').close();ficha(p.user_id)}}
 const nb=(n,d=0)=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:d}),peso=g=>g>=1000?nb(g/1000,1)+' kg':nb(g)+' g',pl=(n,s)=>n+' '+s+(n===1?'':'s');
@@ -255,7 +282,7 @@ function empresaForm(e){const d=$('#dlg');e=e||{etapa:'contatar'};
   ${e.id?(()=>{const r=resumoEmp(e);return `<div class="card"><p class="label">Resultado das indicações</p><p style="margin-bottom:0"><b>${r.n}</b> pessoa${r.n===1?'':'s'} recebe${r.n===1?'u':'ram'} · <b>${r.c}</b> compra${r.c===1?'':'s'} · <b>${r.g}</b> gost${r.g===1?'ou':'aram'}</p>${r.n?'<button class="btn" id="eRes" style="margin-top:10px">Copiar resumo para negociar</button>':''}</div>`})():''}
   <div class="row" style="margin-top:14px"><button class="btn o" id="eSave">Salvar</button>${e.id?'<button class="btn" id="eDel">Excluir</button>':''}</div>`;
   d.showModal();$('#dx').onclick=()=>d.close();
-  if($('#eRes'))$('#eRes').onclick=()=>{const r=resumoEmp(e);navigator.clipboard.writeText(`Indicamos a ${e.nome} para ${r.n} pessoa${r.n===1?'':'s'} da comunidade Agnus Coffee. Compras confirmadas por elas: ${r.c}. Disseram que gostaram: ${r.g}. Queremos ampliar isso com vocês no Clube Agnus. Que condição conseguimos construir juntos?`).then(()=>toast('Resumo copiado'),()=>toast('Não consegui copiar'))};
+  if($('#eRes'))$('#eRes').onclick=()=>{const r=resumoEmp(e);navigator.clipboard.writeText(`Indicamos a ${e.nome} para ${r.n} pessoa${r.n===1?'':'s'} da comunidade Kórdus, o café da Agnus. Compras confirmadas por elas: ${r.c}. Disseram que gostaram: ${r.g}. Queremos ampliar isso com vocês no Clube Kórdus. Que condição conseguimos construir juntos?`).then(()=>toast('Resumo copiado'),()=>toast('Não consegui copiar'))};
   $('#eSave').onclick=async()=>{const row={etapa:$('#e_etapa').value,observacoes:$('#e_observacoes').value.trim()||null,updated_at:new Date().toISOString()};EC.forEach(([k])=>row[k]=$('#e_'+k).value.trim()||null);if(!row.nome)return toast('Digite o nome da marca');if(row.mes_caixa&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.mes_caixa))return toast('Mês da caixa no formato 2027-03');
     const {error}=e.id?await SB.from('empresas').update(row).eq('id',e.id):await SB.from('empresas').insert(row);if(error)return toast(error.code==='23505'?'Essa marca já está no funil':'Não consegui salvar');d.close();toast('Empresa salva');await loadAll();render()};
   if($('#eDel'))$('#eDel').onclick=async()=>{if(!confirm('Excluir '+e.nome+' do funil? Não dá para desfazer.'))return;const {error}=await SB.from('empresas').delete().eq('id',e.id);if(error)return toast('Não consegui excluir');d.close();toast('Excluída');await loadAll();render()}}
@@ -263,7 +290,7 @@ function empresaForm(e){const d=$('#dlg');e=e||{etapa:'contatar'};
 const V={
   resumo(){const r=D.res,c=D.comu,g=+c.gramas||0,l=D.est.filter(x=>!x.fim),ge=l.reduce((s,x)=>s+x.gramas,0),[v,u]=peso(g).split(' '),h=hojeISO(),mt=D.metas.filter(m=>!metaOk(m)).slice(0,4);
     return `<h2>A comunidade agora</h2><p class="it">(cafés que contam histórias, em números)</p>
-    <div class="hero"><div class="num"><img src="brand/agnus-sheep.png" alt=""><p class="label" style="margin:0">Últimos 30 dias</p><div><b><span data-num style="font-weight:inherit">${v}</span><small style="font-size:.36em;letter-spacing:-.02em"> ${u}</small></b><span>de café preparado, em ${pl(+c.preparos||0,'preparo')} de ${pl(+c.pessoas||0,'pessoa')}</span></div></div>
+    <div class="hero"><div class="num"><img src="brand/kordus-o-preto.svg" alt=""><p class="label" style="margin:0">Últimos 30 dias</p><div><b><span data-num style="font-weight:inherit">${v}</span><small style="font-size:.36em;letter-spacing:-.02em"> ${u}</small></b><span>de café preparado, em ${pl(+c.preparos||0,'preparo')} de ${pl(+c.pessoas||0,'pessoa')}</span></div></div>
       <div class="wk"><p class="label" style="margin:0">Café por semana</p>${colunas()}</div></div>
     <div class="kpis k6" style="margin-top:14px"><div class="kpi"><p class="label">Cadastros no app</p><b>${r.cadastros??0}</b></div><div class="kpi"><p class="label">Ativos em 7 dias</p><b>${r.ativos_7d??0}</b></div><div class="kpi"><p class="label">Lista de espera</p><b>${D.pre.length} de ${D.meta}</b></div><div class="kpi"><p class="label">Café em estoque</p><b>${peso(ge)}</b></div><div class="kpi"><p class="label">Empresas fechadas</p><b>${D.emp.filter(e=>e.etapa==='fechada').length} de ${META_EMP}</b></div><div class="kpi"><p class="label">Vendas</p><b>${r.vendas??0}</b></div></div>
     <div class="duo"><div class="card"><p class="label">Próximas metas</p>${mt.map(m=>{const x=metaAtual(m);return `<div class="hb"><span>${esc(m.titulo)}${m.prazo?`<br><span class="${m.prazo<h?'':'muted'}">${m.prazo<h?'Atrasada · ':''}até ${m.prazo.split('-').reverse().slice(0,2).join('/')}</span>`:''}</span><b>${m.alvo?nb(x)+' de '+nb(m.alvo):'A fazer'}</b>${m.alvo?`<span class="track"><i style="width:${Math.min(100,x/m.alvo*100)}%"></i></span>`:''}</div>`}).join('')||'<p class="muted">Todas as metas concluídas.</p>'}</div>
@@ -314,7 +341,7 @@ const V={
     <div class="card tbl"><table><thead><tr><th>Nome</th><th>Cidade</th><th>Métodos</th><th>Espresso</th><th>Moedor</th><th>Torra</th><th>Mais usa no app</th><th>Ofertas</th><th>Inscrição</th></tr></thead><tbody>${L.map(p=>{const g=D.gosto[p.user_id];return `<tr class="go" data-ficha="${esc(p.user_id)}"><td><button class="lk">${esc(p.nome||p.email)}</button><br><span class="muted">${esc(p.email)}</span></td><td>${esc(p.cidade)}</td><td>${esc(lista(p.metodos,MET))}</td><td>${ESP[p.espresso]||'—'}</td><td>${MOE[p.moedor]||'—'}</td><td>${TOR[p.torra]||'—'}</td><td>${g?esc(MET[g.metodo]||g.metodo||'—')+' · '+g.preparos:'—'}</td><td>${p.aceita_ofertas?'<span class="tag f">Aceita</span>':'<span class="muted">Não</span>'}</td><td>${dt(p.created_at)}</td></tr>`}).join('')||`<tr><td colspan="9" class="muted">${D.pre.length?'Ninguém com esse filtro.':'Ninguém ainda.'}</td></tr>`}</tbody></table></div>
     ${(()=>{const s=D.enc.filter(e=>e.resposta==='sim');return `<div class="card"><p class="label">Iria a um encontro de café</p><p style="margin:8px 0 0"><b>${s.length} ${s.length===1?'pessoa disse':'pessoas disseram'} sim</b>${D.enc.length>s.length?' · '+(D.enc.length-s.length)+' sem interesse':''}</p>${s.length?`<p class="muted" style="margin-bottom:0">${s.map(e=>{const p=D.pre.find(x=>x.user_id===e.user_id)||{};return esc(nameOf(e.user_id))+(p.cidade?' ('+esc(p.cidade)+')':'')}).join(', ')}</p>`:''}</div>`})()}
     <div class="card"><p class="label">Meta de lançamento</p><div class="row" style="margin-top:10px"><input class="f" id="metaV" type="number" value="${D.meta}" style="width:120px" aria-label="Meta"><button class="btn o" id="metaSave">Salvar meta</button><span class="muted">O app mostra a barra "X de ${D.meta}" na aba Comunidade.</span></div></div>`},
-  empresas(){const at=D.emp.filter(e=>e.etapa!=='descartada'),fe=D.emp.filter(e=>e.etapa==='fechada'),h=hojeISO(),lt=at.filter(e=>e.proximo_em&&e.proximo_em<h&&e.etapa!=='fechada').length,no=new Set(D.emp.map(e=>e.nome.toLowerCase())),rd=[...D.radar.map(r=>r.marca),...D.parc.map(p=>p.nome)].filter((n,i,l)=>n&&n.toLowerCase()!=='agnus coffee'&&!no.has(n.toLowerCase())&&l.findIndex(x=>x&&x.toLowerCase()===n.toLowerCase())===i);
+  empresas(){const at=D.emp.filter(e=>e.etapa!=='descartada'),fe=D.emp.filter(e=>e.etapa==='fechada'),h=hojeISO(),lt=at.filter(e=>e.proximo_em&&e.proximo_em<h&&e.etapa!=='fechada').length,no=new Set(D.emp.map(e=>e.nome.toLowerCase())),rd=[...D.radar.map(r=>r.marca),...D.parc.map(p=>p.nome)].filter((n,i,l)=>n&&!['agnus coffee','kórdus'].includes(n.toLowerCase())&&!no.has(n.toLowerCase())&&l.findIndex(x=>x&&x.toLowerCase()===n.toLowerCase())===i);
     return `<div class="row" style="justify-content:space-between"><h2>Empresas do clube</h2><div class="row"><button class="btn o" id="eNew">Nova empresa</button><button class="btn dark" id="csvE">Exportar CSV</button></div></div>
     <div class="kpis"><div class="kpi hi"><p class="label">Catalogadas</p><b>${at.length} de ${META_EMP}</b></div><div class="kpi"><p class="label">Fechadas</p><b>${fe.length} de ${META_EMP}</b></div><div class="kpi"><p class="label">Passos atrasados</p><b>${lt}</b></div></div>
     ${rd.length?`<div class="card row"><span class="label">Trazer do radar</span><select class="f" id="eRad" aria-label="Marca do radar">${rd.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button class="btn" id="eRadAdd">Adicionar ao funil</button></div>`:''}
