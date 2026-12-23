@@ -1,6 +1,6 @@
-# Agnus Coffee · app
+# Kórdus · app
 
-App de café da Agnus: receitas ajustáveis, timer, estoque com foto, diário, cafeína por perfil, clube e radar de marcas.
+App de café Kórdus, uma marca Agnus (antes Agnus Coffee): receitas ajustáveis, timer, estoque com foto, diário, cafeína por perfil, clube e radar de marcas.
 
 - **app/**: o aplicativo (web app instalável no celular, PWA). HTML, CSS e JavaScript, sem etapa de build.
 - **app/admin.html**: painel da equipe (cadastros, acessos, cliques, cupons, vendas, parceiros, radar).

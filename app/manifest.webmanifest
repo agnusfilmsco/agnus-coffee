@@ -1,7 +1,7 @@
 {
-  "name": "Agnus Coffee",
-  "short_name": "Agnus Coffee",
-  "description": "Receitas, timer, estoque e clube de cafés especiais da Agnus.",
+  "name": "Kórdus",
+  "short_name": "Kórdus",
+  "description": "Receitas, timer, estoque e clube de cafés especiais. Kórdus, uma marca Agnus.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
